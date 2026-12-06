@@ -1,45 +1,32 @@
 ---
-layout: compress
+layout: app
+nav: home
+bar: chat
+top: seory0
 ---
-<!DOCTYPE html>
-<html lang="en">
-{% include head.html %}
-<body class="page-home">
-<a href="#main-content" class="skip-to-content">Skip to content</a>
-
-{% include top-nav.html %}
-
-<main class="wrap" id="main-content">
-
-  <h1 class="tagline">류석준 · Seokjun Ryu · security researcher, CTF player</h1>
-
-  <dl class="sheet" aria-label="About">
-    <div class="row">
-      <dt>About</dt>
-      <dd>Offensive security researcher and CTF player focused on AI Security, Windows Kernel Exploitation, and Reverse Engineering, with vulnerability discovery across AI/ML frameworks and AI agents and LLM-based multi-agent systems for automated vulnerability research.</dd>
-    </div>
-    <div class="row">
-      <dt>CV</dt>
-      <dd class="cv-row">
-        <div class="cv-brief">
-          <ul>
-            <li><span class="k">Team</span><span><span class="t"><a href="https://ssu-asc.com/" target="_blank" rel="noopener">ASC</a></span> <span class="t">· <a href="https://project-plasma.org/" target="_blank" rel="noopener">Fermion</a></span> <span class="t">· <a href="https://phylab.space/" target="_blank" rel="noopener">Physical LAB</a></span></span></li>
-            <li><span class="k">Edu</span><span>Soongsil University<span class="sub">School of Electronic Engineering</span></span></li>
-            <li><span class="k"></span><span>KITRI WhiteHat School<span class="sub">3rd cohort</span></span></li>
-            <li><span class="k">Work</span><span><a href="https://aisc.ssu.ac.kr/" target="_blank" rel="noopener">AI Safety Center</a><span class="sub">Research Intern · AI for Security</span></span></li>
-          </ul>
-          <p class="cv-file">
-            <a href="{{ '/assets/pdfs/CV_rsj.pdf' | relative_url }}" target="_blank" rel="noopener" aria-label="Open cv.pdf in a new tab, 785 kB">cv.pdf</a>
-            <span class="meta">2026-11-25 · 785 kB</span>
-          </p>
-        </div>
 {%- comment -%}
-  The cat on the CRT, from a photograph (docs/art/photo-to-ascii.py, from
-  docs/art/cat-crt-photo.png), in a light- and a dark-theme version copied
-  in by docs/art/sync-home-ascii.py. Server Mono has no caret.
+  Home: the cat on the CRT, a greeting and four suggestions, then the
+  conversation once something is asked (assets/js/app.js answers from this
+  site's own data; /?q=... asks on load, which is how the sidebar's Chats
+  work from other pages). The two drawings come from a photograph
+  (docs/art/photo-to-ascii.py) and are copied in by
+  docs/art/sync-home-ascii.py. Server Mono has no caret.
 {%- endcomment -%}
-<div class="home-art" aria-hidden="true">
-<pre class="art-cat-light">                                                           -==.
+{%- assign latest = site.posts.first -%}
+{%- capture i_you %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{% endcapture -%}
+{%- capture i_cup %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></svg>{% endcapture -%}
+{%- capture i_doc %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M9 11h6M9 15h6"/></svg>{% endcapture -%}
+{%- capture i_down %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M12 9v7M9 13l3 3 3-3"/></svg>{% endcapture -%}
+{%- capture recent -%}
+  {%- assign n = 0 -%}
+  {%- for a in site.data.achievements -%}
+    {%- include ach-kind.html r=a.result -%}
+    {%- if kind == 'ctf' and n < 2 -%}{%- if n == 1 %}, {% endif -%}{{ a.title }} {{ a.result }}{%- assign n = n | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<h1 class="sr">Seokjun Ryu (류석준), seory0: security researcher and CTF player</h1>
+<div class="empty" id="empty">
+  <div class="cat" id="cat" aria-hidden="true"><pre class="cat-l">                                                           -==.
                                         -              .-+oo&amp;@o
                                        ==;;-      .-;=o=oo=o#@&amp;-
                  :===oooo==+:.        .=o .:*=a%%a#aoa&amp;%#ooa#@#;
@@ -109,8 +96,7 @@ layout: compress
                               -;=ooo+.       +o;:::::-.
                     .;-          .:*=oo=*.   *=;-..
                      .=o===+;-        .-*===;::.
-                          .-*=oooo==+;::-:--.</pre>
-<pre class="art-cat-dark">                                                            ..
+                          .-*=oooo==+;::-:--.</pre><pre class="cat-d">                                                            ..
                                        .:               -;*=- -
                                        :oo=.      .:;;*o====: -:
                  ...... ..             =o&amp;#a=.   ;:+=;--:==+; ;=
@@ -180,15 +166,17 @@ layout: compress
                  .=&amp;@@@@@@$$$%#ao=oo#&amp;$$$$$&amp;&amp;o**;;;;:-.
                     =#&amp;$@$@$$$&amp;%#aoo===a#&amp;$$&amp;o**;;:.
                       .:=ooa######aao===*;=oa=;-.
-                                .......</pre>
+                                .......</pre></div>
+  <p class="greet" id="greet">Hello</p>
+  <script>(function(){var h=new Date().getHours();document.getElementById('greet').textContent=h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening';})();</script>
+  <p class="lede">I'm Seokjun Ryu (류석준), security researcher and CTF player. Ask me about my work.</p>
+  <ul class="suggest" id="suggest">
+    <li><a class="sg" href="{{ '/' | relative_url }}?q=Who+is+seory0%3F" data-ask="Who is seory0?"><span class="sg-i">{{ i_you }}</span><span><b>Who is seory0?</b><small>Research focus, work, education and teams</small></span></a></li>
+    <li><a class="sg" href="{{ '/achievements/' | relative_url }}" data-ask="Recent achievements"><span class="sg-i">{{ i_cup }}</span><span><b>Recent achievements</b><small>{{ recent | strip }} and more</small></span></a></li>
+    {%- if latest %}
+    <li><a class="sg" href="{{ latest.url | relative_url }}" data-ask="Latest write-up"><span class="sg-i">{{ i_doc }}</span><span><b>Latest write-up</b><small>{{ latest.title }}</small></span></a></li>
+    {%- endif %}
+    <li><a class="sg" href="{{ site.cv.url | relative_url }}" target="_blank" rel="noopener" data-ask="Get the CV"><span class="sg-i">{{ i_down }}</span><span><b>Get the CV</b><small>cv.pdf · {{ site.cv.date }}</small></span></a></li>
+  </ul>
 </div>
-      </dd>
-    </div>
-  </dl>
-
-</main>
-
-{% include footer.html %}
-{% include scripts.html %}
-</body>
-</html>
+<div class="thread" id="thread" role="log" aria-live="polite" hidden></div>

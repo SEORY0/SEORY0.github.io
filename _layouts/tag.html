@@ -1,13 +1,16 @@
 ---
-layout: default
+layout: app
+nav: writings
+bar: filter
+hint: Search these writings
 ---
-<section class="posts">
-  <h1 class="page-h">Tag <small>#{{ page.tag }}</small></h1>
-  <ul>
-    {% for post in site.posts %}
-    {% if post.tags contains page.tag %}
-    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-    {% endif %}
-    {% endfor %}
-  </ul>
-</section>
+{%- comment -%} One tag's posts. Made only by _plugins/tags.rb, which GitHub Pages does not run; /tags/ is the live page. {%- endcomment -%}
+<h1 class="large">{{ page.tag }}</h1>
+<p class="sub" id="list-sub">Writings tagged {{ page.tag }}.</p>
+<ul class="rows posts">
+  {%- for post in site.posts %}{% if post.tags contains page.tag %}
+  {%- capture hay %}{{ post.title }} {{ post.summary }} {{ post.date | date: '%Y-%m-%d' }}{% endcapture %}
+  <li data-f="{{ hay | downcase | escape }}"><a href="{{ post.url | relative_url }}"><span class="t">{{ post.title }}</span><span class="s">{{ post.date | date: "%Y-%m-%d" }}</span></a></li>
+  {%- endif %}{% endfor %}
+</ul>
+<div id="list-none" hidden></div>

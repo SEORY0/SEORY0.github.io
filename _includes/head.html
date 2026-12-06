@@ -1,6 +1,8 @@
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
 
   <script>/* FOUC guard: apply saved theme to <html> before first paint so navigating in dark mode never flashes the light theme. NOTE: no // line comments — the compress layout strips newlines and would comment out the whole script. */(function(){try{var t=localStorage.getItem('theme');var dark=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark)document.documentElement.classList.add('theme-dark');}catch(e){}})();</script>
 
@@ -71,15 +73,16 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ site.baseurl }}/atom.xml">
   <link rel="alternate" type="application/json" title="{{ site.title }}" href="{{ "/feed.json" | prepend: site.baseurl | prepend: site.url }}" />
   <link rel="sitemap" type="application/xml" title="sitemap" href="{{ site.baseurl }}/sitemap.xml" />
+  {%- assign cb = site.github.build_revision | default: site.time | date: "%s" %}
   <link rel="preload" href="{{ '/assets/fonts/portfolio-sans/portfolio-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/server-mono/ServerMono-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/fonts/pretendard/font.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/fonts/portfolio-sans/font.css' | relative_url }}">
+  {%- if page.layout == 'home' %}
+  <link rel="preload" href="{{ '/assets/fonts/server-mono/ServerMono-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/fonts/server-mono/font.css' | relative_url }}">
+  {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/fonts/mono/font.css' | relative_url }}">
-  {% if page.layout == 'post' or page.layout == 'wiki-page' %}
-  <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}">
-  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/app.css' | relative_url }}?v={{ cb }}">
 
   <!-- JSON-LD Structured Data -->
   {% if page.layout == 'post' %}
@@ -119,11 +122,5 @@
   </script>
   {% endif %}
 
-  <style>
-    {% capture include_to_scssify %}
-      {% include inline.scss %}
-    {% endcapture %}
-    {{ include_to_scssify | scssify }}
-  </style>
 
   </head>

@@ -13,6 +13,13 @@ author:
   email: seory0@outlook.kr
   url: "https://SEORY0.github.io"
 
+# The CV, linked from the sidebar, Home, the + menu and More. Update the
+# date and size here when the PDF changes.
+cv:
+  url: "/assets/pdfs/CV_rsj.pdf"
+  date: "2026-11-25"
+  size: "785 kB"
+
 # Open Graph defaults: the share card, 1200 x 630, made by docs/art/og-image.py
 # (also set as the default page image under defaults:, for jekyll-seo-tag)
 og_image: "/assets/images/og-crt-cat.png"

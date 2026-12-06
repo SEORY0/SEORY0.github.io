@@ -2,8 +2,8 @@
 """Copy the ASCII drawings into the home page's <pre> elements.
 
 The cat on the CRT, in a light- and a dark-theme version:
-assets/avatars/crt-cat-photo-light.txt goes into <pre class="art-cat-light">
-and the dark one into <pre class="art-cat-dark">.
+assets/avatars/crt-cat-photo-light.txt goes into <pre class="cat-l"> and the
+dark one into <pre class="cat-d"> (the .cat block in _layouts/home.html).
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / "_layouts/home.html"
 ARTS = {
-    "art-cat-light": ROOT / "assets/avatars/crt-cat-photo-light.txt",
-    "art-cat-dark": ROOT / "assets/avatars/crt-cat-photo-dark.txt",
+    "cat-l": ROOT / "assets/avatars/crt-cat-photo-light.txt",
+    "cat-d": ROOT / "assets/avatars/crt-cat-photo-dark.txt",
 }
 
 

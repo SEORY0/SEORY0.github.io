@@ -1,44 +1,27 @@
 ---
-layout: compress
+layout: app
+nav: writings
+bar: find
+hint: Search in this post
+top: Writings
+toc: true
 ---
-<!DOCTYPE html>
-<html lang="ko">
-{% include head.html %}
-<body class="page-post">
-<a href="#main-content" class="skip-to-content">Skip to content</a>
-
-{% include top-nav.html %}
-
-<main class="wrap" id="main-content" tabindex="-1">
-  <article class="post">
-    <header class="post-head">
-      <h1 class="post-title">{{ page.page_title | default: page.title }}</h1>
-      <div class="by">
-        <span class="box">{{ page.date | date: "%Y-%m-%d" }}</span>
-        {% for cat in page.categories %}<span class="box soft">{{ cat }}</span>{% endfor %}
-        {% for tag in page.tags %}<span class="box soft">{{ tag }}</span>{% endfor %}
-      </div>
-    </header>
-
-    <details class="post-toc" hidden>
-      <summary>Contents</summary>
-      <nav aria-label="Table of contents">
-        <ul class="post-toc-list"></ul>
-      </nav>
-    </details>
-
-    <div class="post-content">
-      {{ content }}
-    </div>
-
-
-    <a class="box post-back-link" href="{{ '/writing/' | relative_url }}">← writings</a>
-  </article>
-</main>
-
-{% include footer.html %}
-<script src="{{ '/assets/js/code-copy.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/post-toc.js' | relative_url }}"></script>
-{% include scripts.html %}
-</body>
-</html>
+{%- comment -%}
+  A post, read inside the app. The sidebar lists its h2 and h3 in place of
+  Chats and follows the scroll; the bar finds text in it (Enter steps
+  through the matches). Code blocks get a language label and Copy.
+{%- endcomment -%}
+<article class="read" aria-labelledby="read-h">
+  <a class="back" href="{{ '/writing/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Writings</a>
+  <h1 class="read-h" id="read-h" lang="ko">{{ page.page_title | default: page.title }}</h1>
+  <div class="read-meta">
+    <span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></span>
+    {%- for tag in page.tags %}
+    <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>
+    {%- endfor %}
+  </div>
+  <div class="prose" id="read-body" lang="ko">
+{{ content }}
+  </div>
+  <div class="read-end"><a class="pill" href="{{ '/writing/' | relative_url }}">All writings</a></div>
+</article>

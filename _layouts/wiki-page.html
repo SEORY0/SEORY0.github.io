@@ -1,26 +1,25 @@
 ---
-layout: compress
+layout: app
+nav: more
+bar: find
+hint: Search in this guide
+top: Guide
+toc: true
 ---
-<!DOCTYPE html>
-<html lang="ko">
-{% include head.html %}
-<body>
-<a href="#main-content" class="skip-to-content">Skip to content</a>
-
-{% include top-nav.html %}
-
-<main class="wrap" id="main-content">
-  <header class="post-head">
-    <h1 class="post-title">{{ page.page_title | default: page.title }}</h1>
-    {% if page.toolbar_left %}<div class="by"><span class="box soft">{{ page.toolbar_left }}</span></div>{% endif %}
-    {% if page.subtitle %}<div id="siteSub">{{ page.subtitle }}</div>{% endif %}
-  </header>
-  <div class="page-content">
-    {{ content }}
+{%- comment -%}
+  A long guide page (ai-guide.html): the reader with a subtitle, and the
+  wiki parts (infobox, contents box, tags, routes) styled in assets/css/app.css.
+{%- endcomment -%}
+<article class="read" aria-labelledby="read-h">
+  <a class="back" href="{{ '/more/' | relative_url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>More</a>
+  <h1 class="read-h" id="read-h" lang="ko">{{ page.page_title | default: page.title }}</h1>
+  {%- if page.subtitle %}
+  <p class="read-sub" lang="ko">{{ page.subtitle }}</p>
+  {%- endif %}
+  {%- if page.toolbar_left %}
+  <div class="read-meta"><span>{{ page.toolbar_left }}</span></div>
+  {%- endif %}
+  <div class="prose" id="read-body" lang="ko">
+{{ content }}
   </div>
-</main>
-
-{% include footer.html show_lastmod=page.show_lastmod %}
-{% include scripts.html %}
-</body>
-</html>
+</article>

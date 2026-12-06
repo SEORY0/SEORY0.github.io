@@ -1,117 +1,98 @@
 # Portfolio design system
 
-Soft paper, near-black ink, one monospace, no divider rules. Every page opens
-with a small figlet SEORY0 wordmark and the nav under it; the home is a
-two-row sheet (About, CV), results live under Achievements and everything
-else under Writing. References: projectzero.google (structure, boxed
-dates), kostyafarber.com (mono chrome), bunkyowesterns.org/achievements
-(the greys, and a record kept by year), figlet ASCII art (the wordmark).
+The whole site is set as a phone chat app: a sidebar behind a two-line menu
+icon, a Home with the cat, a greeting and suggestions, one bar at the foot
+of every page and a floating tab bar on phones. Posts read inside the same
+shell. Soft greys from bunkyowesterns.org, Pretendard, one accent blue. The
+drawing is original throughout: no third-party logos, icons or fonts.
 
 ## 1. Atmosphere & identity
-Old-HTML plainness, kept pretty by strict alignment: one 760px column,
-boxed mono labels, no rules, no fills, no shadows, no radius, no motion.
-The two figlet pieces (wordmark, footer mark) are the only ornament. Every
-page is the same drawing:
-the wordmark, the nav, rows set apart by space alone, the foot. No line
-divides them. Only the nav floats: it sticks to the top of the screen on the
-page colour. No shell, no input, no decorative text.
+Calm, rounded and quiet, like a well-made messaging app. Surfaces are grey
+fills with large radii (12 to 28px) instead of rules. The cat on the CRT
+(ASCII, from a photograph) is the one picture; the blue Email pill is the
+one colour. Copy is short and plain, in English (posts keep Korean). No em
+dashes in site copy, no small ornaments.
 
 ## 2. Colour
-Six tokens in `_sass/_variables.scss`: `--bg`, `--fg`, `--mute`, `--line`,
-`--link` (classic link blue), plus the two `--code-*` tokens `syntax.css`
-reads. No pure white or black: the greys follow bunkyowesterns.org, easy on
-the eyes. Light: `#f5f5f5` page, `#2a2a2a` ink, `#6a6a6a` mute, `#c0c0c0`
-lines. Dark: `#1a1a1a` page, `#e0e0e0` ink, `#a0a0a0` mute, `#404040`
-lines. Dark mode flips them under `.theme-dark` on `<html>`, set by the head
-FOUC guard and `theme-toggle.js`. No other colours exist.
+Tokens at the top of `assets/css/app.css`, flipped by `.theme-dark` on
+`<html>` (set before first paint by the guard in `_includes/head.html`,
+then by the Light / Dark / System switch in Settings):
+
+| token | light | dark | use |
+|---|---|---|---|
+| `--bg` | #f5f5f5 | #1a1a1a | page |
+| `--fg` | #2a2a2a | #e0e0e0 | ink |
+| `--mute` | #6a6a6a | #a0a0a0 | secondary text |
+| `--faint` | #9a9a9a | #6f6f6f | placeholders, code comments |
+| `--surface` | #e9e9e9 | #2b2b2b | pills, chips, rows on hover, code |
+| `--raised` | #ffffff | #232323 | bar, sheet, desktop sidebar |
+| `--accent` | #0b74c9 | #0b74c9 | Email pill, current find hit (AA with white) |
+| `--code-str` | #0b74c9 | #86bdf0 | strings in code |
+
+Code is monochrome apart from strings: comments faint, keywords bold.
 
 ## 3. Typography
-- `--mono` is the site voice: chrome, labels, dates, the home, list
-  pages. 15px / 1.7. The shipped face is Server Mono (Internet Development
-  Studio Company, OFL, one weight; bold is synthesised). Berkeley Mono
-  (US Graphics Company, commercial, files kept out of the repo; see
-  `assets/fonts/berkeley/`) takes over if its files are added. IBM Plex Mono
-  remains the fallback and still serves article code blocks' glyph gaps.
-- `--sans` (Pretendard subset) is for reading: article bodies at 17px / 1.8.
-- Hierarchy comes from weight and boxes, not size. Row labels and page
-  headings are one style: 13px bold uppercase, 0.1em tracking. Article titles
-  are the one large size (32px sans bold).
-- The figlet banner uses system monos (Cascadia, Consolas, Menlo) because the
-  Plex Mono subset lacks block and box-drawing glyphs.
+Portfolio Sans (a Pretendard subset) then Pretendard Variable, for
+everything. IBM Plex Mono for code only. Server Mono for the cat only
+(it has no `^`). Sizes: 28px page titles, 21/18/16.5px post headings, 16.5px
+post text at 1.75, 16px UI, 14 to 13px secondary lines. Korean text uses
+`word-break: keep-all`.
 
 ## 4. Spacing & layout
-`.wrap` is the only container: max-width 760px, 20px side padding. One
-breakpoint at 560px, where sheet rows stack label over value and the home's
-art drops below the CV brief. The wordmark
-is a fixed 9px (51 columns, 287px by 54px), so it fits the narrowest phone.
+- Content column: 760px max, 20px side padding (16px under 360px).
+- Top bar: 56px, sticky, frosted.
+- Dock: fixed to the foot; its height is measured into `--dock-h` so content
+  never hides under it.
+- Phones and tablets (under 1024px): the sidebar is a full-screen frosted
+  sheet; the tab bar floats under the bar.
+- Desktops (1024px and up): the sidebar is a sticky 272px column and the
+  tab bar goes.
 
-## 5. Components
-- Masthead (`_includes/top-nav.html`, every page): the figlet SEORY0
-  wordmark, centred, linking home (named "seory0, home"), then `.topline`,
-  the nav (writings, achievements, study, github, mail, `[dark]`/`[light]`)
-  centred under it. The nav is `position: sticky` on `--bg`: once the wordmark scrolls
-  away it stays at the top of the screen. `scroll-padding-top: 60px` on
-  `<html>` keeps anchor jumps clear of its 44px. No rule beneath.
-  `study` goes to /study/, a separate repository (SEORY0/study) that shares
-  this design and the theme choice (one origin, one localStorage key).
-  The six fit every phone from 320px: under 440px the nav steps down to
-  11px and may use the full width, under 375px github and mail drop their
-  `↗`, under 340px it steps down to 10px.
-- External links (new tab, mailto) in the top line, sheet and footer end in
-  a small `↗` on the right, set as a CSS `::after` so the underline stops at
-  the word. Article prose carries no arrows.
-- `.box`: 1px bordered mono chip for dates, tags, the back link. `.soft` for
-  secondary chips (tags).
-- Home: the name line (`.tagline`, the page's h1, centred), then a
-  `.sheet` `<dl>` of two rows with a 72px label column. About: two
-  sentences on the work. CV, top-aligned with its label: `.cv-brief` on
-  the left (Team, Edu for Soongsil University and KITRI WhiteHat School
-  with school and cohort on a muted line, Work for the AI Safety Center
-  with the role), then `cv.pdf` opening in a new tab with its ISO date
-  (2026-11-25) and size; update both when the PDF changes. No hash, no
-  results: those live under Achievements and in the PDF.
-- `.home-art`, right of the CV brief: tonal ASCII, 90 columns at 8px
-  zoomed to 0.6. One drawing, the cat on a CRT from the owner's own
-  photograph (`docs/art/photo-to-ascii.py`), in a light- and a dark-theme
-  version copied into the page by `docs/art/sync-home-ascii.py`; the theme
-  picks one. Only original drawings go here, never a copy of a commercial
-  character. Server Mono has no `^`, so the art never uses it.
-- `.sheet`: rows of `label | value` set apart by their padding, no rules.
-  The home uses it as a `<dl>` (About, CV); the writing index uses it as an
-  `<ol>` (date chip | title, summary, tags) with 120px for the chip.
-- Achievements (`/achievements/`, from `_data/achievements.yml`): one
-  `.sheet.feats` `<ol>` per year under a bold year heading, newest first in
-  the file's order. Each row is a date chip (120px; as precise as the
-  record, `YYYY-MM-DD`, `YYYY-MM` or `YYYY`), the result in bold (10ch: a
-  placing, or Award, Paper, Talk, CVE) and the entry, with team, division
-  or venue on a muted 13px line. Below 560px the chip and result share a
-  line and the entry goes under them.
-- Article: `.post-head`, `.post-toc` (native details), `.post-content`,
-  `.post-back-link` (a `.box`).
-- Code: `.code-block-container` built by `code-copy.js`; 1px frame, line
-  numbers column, mono label header. Inline code is a 1px outline.
-- Footer: the figlet "slant" KERNEL PAN!C mark (pure
-  ASCII, renders everywhere), then `© year SEORY0` left and source · atom ·
-  sitemap right.
+## 5. Components and pages
+Shell: `_layouts/app.html`. Every page or its layout sets in front matter
+`nav` (section to mark), `bar` (`chat`, `filter`, `find` or `site`),
+`hint` (bar placeholder), `top` (top-bar title) and `toc` (list sections in
+the sidebar). Behaviour: `assets/js/app.js`. Pages are real HTML with real
+links; the script only adds to them.
+
+- Sidebar: Home, Achievements, Writings, More; Pinned (cv.pdf, Study
+  notes); Chats (links to `/?q=...`), or Contents on posts and guides
+  (h2/h3, follows the scroll). Foot: the Email pill, and a pill with site
+  search and Settings.
+- Settings: a bottom sheet (a centred card on desktops) with the profile,
+  Light / Dark / System and links.
+- Bar: on Home a prompt with a + menu (cv.pdf, GitHub, Mail); answers are
+  canned, built from this site's data (`_data/achievements.yml`, the posts),
+  and `/?q=...` asks on load. Elsewhere a search: `filter` hides the
+  page's `[data-f]` rows and empty `[data-grp]` groups; `find` marks matches
+  in the post (Enter / Shift+Enter step); `site` searches every post's full
+  text (`search.json`) and the achievements (`/search/`, 404).
+- Pages: `/` (`_layouts/home.html`), `/achievements/` (year groups, chips
+  CTF / Awards / CVEs / Other via `_includes/ach-kind.html`, placings bold),
+  `/writing/`, `/more/` (tiles), `/tags/`, `/search/`, posts
+  (`_layouts/post.html`), the AI guide (`_layouts/wiki-page.html`), 404.
+- The CV's URL, date and size live once in `_config.yml` under `cv:`.
+- The cat: `docs/art/sync-home-ascii.py` copies the two drawings into
+  `<pre class="cat-l">` and `<pre class="cat-d">` in `_layouts/home.html`.
 
 ## 6. Motion & interaction
-None. Hover is a full inversion (`background: var(--fg); color: var(--bg)`)
-on links and buttons. Focus is a 2px outline in `--fg`. No transitions.
+The sidebar slides and fades in (0.26s), the sheet rises, answers rise 6px.
+All of it is off under `prefers-reduced-motion`. Hover is a grey fill, or a
+full inversion on pills and tiles. Focus is a 2px outline in `--fg`.
 
 ## 7. Depth & surface
-No divider rules: the top line, sheet rows, page headings, the article head,
-the contents and article `h2`s are set apart by space alone, and a markdown
-`---` renders as space before the next heading. `1px solid var(--line)` is
-kept only where it draws a container: `.box` chips, code blocks, tables,
-images, blockquotes and the search input. No fills, no shadows, no blur.
+Fills and radii, no divider rules. Shadows only on floating things (the
+bar, the tab bar, the sidebar pills, the sheet). Blur only on the top bar,
+the tab bar and the phone sidebar.
 
 ## 8. Accessibility & accepted debt
-- The wordmark is `aria-hidden` inside a link named "seory0, home"; the h1
-  and the sheet carry the content.
-- The chrome, home and 404 are English only (`lang="en"`); articles keep
-  their own language on `<html lang>`.
-- Ink is 13.2:1 in both themes. Link blue meets AA on the light page
-  (#1a0dab, 11.4:1) and the dark one (#8ab4f8, 8.3:1). Mute grey is 5.0:1
-  light and 6.7:1 dark.
-- Accepted debt: the wordmark depends on a mono having block
-  glyphs; on a machine without one it degrades to a slightly gappy wordmark.
+- Skip link to `<main>`; the top-bar title is a plain line and each page has
+  its own `h1` (visually hidden on Home).
+- Current section: `aria-current="page"` on its own page, `"true"` inside it
+  (a post marks Writings).
+- The settings sheet is a modal dialog that keeps Tab inside; Escape closes
+  the + menu, the sheet, the sidebar search, then the sidebar.
+- Without JavaScript the pages, tabs and links all work; the phone sidebar,
+  the bar and the answers do not.
+- Accepted debt: the cat uses CSS `zoom`, which older Firefox (before 126)
+  ignores, showing it larger.

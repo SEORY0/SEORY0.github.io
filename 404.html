@@ -1,26 +1,13 @@
 ---
-layout: none
+layout: app
 permalink: /404.html
-title: "404: Page Not Found"
+title: "Page not found"
+sitemap: false
+bar: site
+hint: Search this site
+top: seory0
 ---
-<!DOCTYPE html>
-<html lang="en">
-{% include head.html %}
-<body class="page-not-found">
-<a href="#main-content" class="skip-to-content">Skip to content</a>
-
-{% include top-nav.html %}
-
-<main class="wrap not-found" id="main-content">
-  <h1>404 — not found</h1>
-  <p>Page not found. Check the address or continue with the links below.</p>
-  <nav aria-label="Other pages">
-    <a class="box" href="{{ '/' | relative_url }}">home</a>
-    <a class="box" href="{{ '/writing/' | relative_url }}">writings</a>
-  </nav>
-</main>
-
-{% include footer.html %}
-{% include scripts.html %}
-</body>
-</html>
+<h1 class="large">Page not found</h1>
+<p class="sub" id="list-sub">Nothing lives at this address. Search the site in the bar below, or go on from here.</p>
+<p><a class="pill" href="{{ '/' | relative_url }}">Home</a><a class="pill" href="{{ '/writing/' | relative_url }}">Writings</a><a class="pill" href="{{ '/achievements/' | relative_url }}">Achievements</a></p>
+<div id="results" aria-live="polite"></div>

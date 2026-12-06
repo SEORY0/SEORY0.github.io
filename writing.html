@@ -1,20 +1,28 @@
 ---
-layout: writing
+layout: app
 title: "Writings"
-page_title: "Writings"
 description: "Security research articles and CTF write-ups by SEORY0."
+nav: writings
+bar: filter
+hint: Search writings
 ---
-
-<ol class="sheet posts">
-{% for post in site.posts %}
-  <li class="row">
-    <span><span class="box">{{ post.date | date: "%Y-%m-%d" }}</span></span>
-    <div>
-      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      {% assign blurb = post.summary | default: post.description %}
-      {% if blurb %}<p>{{ blurb }}</p>{% endif %}
-      {% if post.tags.size > 0 %}<div class="by">{% for tag in post.tags %}<span class="box soft">{{ tag }}</span>{% endfor %}</div>{% endif %}
-    </div>
-  </li>
-{% endfor %}
-</ol>
+{%- comment -%}
+  Every post, newest first, one list per year. The bar filters the rows
+  (assets/js/app.js matches every word against each row's data-f).
+{%- endcomment -%}
+<h1 class="large">Writings</h1>
+<p class="sub" id="list-sub" data-unit="posts" data-all="Security research articles and CTF write-ups, newest first.">Security research articles and CTF write-ups, newest first.</p>
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for y in years %}
+<section data-grp aria-labelledby="y{{ y.name }}">
+  <h2 class="yr" id="y{{ y.name }}">{{ y.name }}</h2>
+  <ul class="rows posts">
+  {%- for post in y.items %}
+    {%- assign blurb = post.summary | default: post.description -%}
+    {%- capture hay %}{{ post.title }} {{ blurb }} {{ post.tags | join: ' ' }} {{ post.date | date: '%Y-%m-%d' }}{% endcapture %}
+    <li data-f="{{ hay | downcase | escape }}"><a href="{{ post.url | relative_url }}"><span class="t">{{ post.title }}</span>{% if blurb %}<span class="s clamp">{{ blurb }}</span>{% endif %}<span class="s"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>{% if post.tags.size > 0 %} · {{ post.tags | join: ', ' }}{% endif %}</span></a></li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+<div id="list-none" hidden></div>

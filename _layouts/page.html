@@ -1,7 +1,11 @@
 ---
-layout: default
+layout: app
+bar: find
 ---
-<h1 class="page-h">{{ page.page_title | default: page.title }}</h1>
-<div class="page-content">
+{%- comment -%} Any other page: a title over prose, in the reader's type. {%- endcomment -%}
+<article class="read" aria-labelledby="read-h">
+  <h1 class="read-h" id="read-h">{{ page.page_title | default: page.title }}</h1>
+  <div class="prose" id="read-body">
 {{ content }}
-</div>
+  </div>
+</article>

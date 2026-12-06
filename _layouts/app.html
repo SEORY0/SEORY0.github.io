@@ -1,0 +1,167 @@
+---
+layout: compress
+---
+{%- comment -%}
+  The shell every page sits in: the sidebar, the top bar, the page itself in
+  <main>, the settings sheet and the dock (the bar plus the phone tab bar).
+  A page or its layout sets, in front matter:
+    nav:  home | achievements | writings | more   the section to mark current
+    bar:  chat    the prompt (Home only)
+          filter  filters the page's [data-f] rows as you type
+          find    finds text in the page's .prose (posts, guides)
+          site    searches all writings (full text) and achievements
+    hint: the bar's placeholder outside Home
+    top:  the title in the top bar (default: the page title)
+    toc:  true to list the page's h2/h3 in the sidebar in place of Chats
+  The page's own child layout front matter is read through `layout.`.
+  Everything here is plain HTML and real links; assets/js/app.js adds the
+  sheet, the drawer, the bar and the answers on Home.
+{%- endcomment -%}
+{%- assign nav = page.nav | default: layout.nav -%}
+{%- assign bar = page.bar | default: layout.bar | default: 'find' -%}
+{%- assign hint = page.hint | default: layout.hint | default: 'Search this page' -%}
+{%- assign top = page.top | default: layout.top | default: page.title | default: 'seory0' -%}
+{%- assign toc = page.toc | default: layout.toc -%}
+{%- capture i_home %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg>{% endcapture -%}
+{%- capture i_cup %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></svg>{% endcapture -%}
+{%- capture i_doc %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M9 11h6M9 15h6"/></svg>{% endcapture -%}
+{%- capture i_more %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/><circle cx="16" cy="16" r="2.6"/></svg>{% endcapture -%}
+{%- capture i_find %}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>{% endcapture -%}
+{%- capture i_x %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>{% endcapture -%}
+{%- capture i_mail %}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>{% endcapture -%}
+{%- capture i_down %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M12 9v7M9 13l3 3 3-3"/></svg>{% endcapture -%}
+{%- capture i_code %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>{% endcapture -%}
+{%- capture c_home %}{% if nav == 'home' %} aria-current="{% if page.url == '/' %}page{% else %}true{% endif %}"{% endif %}{% endcapture -%}
+{%- capture c_ach %}{% if nav == 'achievements' %} aria-current="{% if page.url == '/achievements/' %}page{% else %}true{% endif %}"{% endif %}{% endcapture -%}
+{%- capture c_wri %}{% if nav == 'writings' %} aria-current="{% if page.url == '/writing/' %}page{% else %}true{% endif %}"{% endif %}{% endcapture -%}
+{%- capture c_more %}{% if nav == 'more' %} aria-current="{% if page.url == '/more/' %}page{% else %}true{% endif %}"{% endif %}{% endcapture -%}
+{%- assign cv = site.cv.url | relative_url -%}
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body data-bar="{{ bar }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" id="side" aria-label="Menu">
+    <div class="side-top">
+      <button class="ib" type="button" id="side-close" aria-label="Close menu">{{ i_x }}</button>
+    </div>
+    <div class="side-scroll">
+      <div class="side-search" id="side-search" hidden>
+        {{ i_find }}
+        <label class="sr" for="side-q">Search this site</label>
+        <input id="side-q" type="search" placeholder="Search writings and results" autocomplete="off">
+        <button class="ib" type="button" id="side-q-clear" aria-label="Close search">{{ i_x }}</button>
+      </div>
+      <div id="side-results" aria-live="polite" hidden></div>
+      <div id="side-main">
+        <nav class="prim" aria-label="Sections">
+          <a class="pi" href="{{ '/' | relative_url }}"{{ c_home }}>{{ i_home }}Home</a>
+          <a class="pi" href="{{ '/achievements/' | relative_url }}"{{ c_ach }}>{{ i_cup }}Achievements</a>
+          <a class="pi" href="{{ '/writing/' | relative_url }}"{{ c_wri }}>{{ i_doc }}Writings</a>
+          <a class="pi" href="{{ '/more/' | relative_url }}"{{ c_more }}>{{ i_more }}More</a>
+        </nav>
+        <p class="sec-h">Pinned</p>
+        <ul>
+          <li><a class="li" href="{{ cv }}" target="_blank" rel="noopener">cv.pdf<small>{{ site.cv.date }}</small></a></li>
+          <li><a class="li" href="/study/">Study notes</a></li>
+        </ul>
+        {%- if toc %}
+        <div id="sec-toc" hidden><p class="sec-h">Contents</p><ul class="toc" id="side-toc"></ul></div>
+        {%- else %}
+        <div id="sec-chats"><p class="sec-h">Chats</p><ul>
+          {%- assign chats = "Who is seory0?|Recent achievements|CVEs so far|Latest write-up|Teams and clubs|How to reach me" | split: "|" -%}
+          {%- for q in chats %}
+          <li><a class="li" href="{{ '/' | relative_url }}?q={{ q | url_encode }}" data-ask="{{ q }}">{{ q }}</a></li>
+          {%- endfor %}
+        </ul></div>
+        {%- endif %}
+      </div>
+    </div>
+    <div class="side-foot">
+      <a class="mail-cta" href="mailto:{{ site.author.email }}" title="{{ site.author.email }}">{{ i_mail }}Email</a>
+      <div class="tools">
+        <button class="ib" type="button" id="side-search-btn" aria-label="Search this site">{{ i_find }}</button>
+        <button class="ib" type="button" id="settings-btn" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.9 2.6 2.6.9-.6 2.7 2.3 1.6-2.3 1.6.6 2.7-2.6.9-.9 2.6-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.9-2.6-2.6-.9.6-2.7L2.5 12l2.3-1.6-.6-2.7 2.6-.9.9-2.6 2.7.6z"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="ib menu" type="button" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h11"/></svg></button>
+      <p class="top-title" id="top-title">{{ top }}</p>
+      <div class="top-right">
+        {%- if bar == 'chat' %}
+        <button class="ib" type="button" id="top-new" aria-label="New chat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button>
+        {%- endif %}
+      </div>
+    </header>
+    <main class="view" id="main" tabindex="-1">
+{{ content }}
+    </main>
+  </div>
+</div>
+
+<div class="sheet-scrim" id="sheet-scrim" hidden></div>
+<div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-name" tabindex="-1" hidden>
+  <div class="grab"></div>
+  <div class="me"><img src="{{ '/assets/avatars/crt-cat-profile.png' | relative_url }}" alt="" width="44" height="44"><span class="me-t"><b id="settings-name">Seokjun Ryu</b><small>seory0 · security researcher, CTF player</small></span></div>
+  <p class="sheet-h">Appearance</p>
+  <div class="seg" role="radiogroup" aria-label="Appearance">
+    <button type="button" role="radio" data-mode="light" aria-checked="false">Light</button>
+    <button type="button" role="radio" data-mode="dark" aria-checked="false">Dark</button>
+    <button type="button" role="radio" data-mode="system" aria-checked="false">System</button>
+  </div>
+  <p class="sheet-h">Elsewhere</p>
+  <div class="links">
+    <a href="https://github.com/SEORY0" target="_blank" rel="noopener">GitHub<small>SEORY0</small></a>
+    <a href="mailto:{{ site.author.email }}">Mail<small>{{ site.author.email }}</small></a>
+    <a href="https://github.com/SEORY0/SEORY0.github.io" target="_blank" rel="noopener">Source<small>this site</small></a>
+    <a href="{{ '/atom.xml' | relative_url }}">Feed<small>atom.xml</small></a>
+  </div>
+  <button class="done" type="button" id="sheet-done">Done</button>
+</div>
+
+<div class="dock" id="dock">
+  {%- if bar == 'chat' %}
+  <form class="composer" id="composer" autocomplete="off" action="{{ '/' | relative_url }}" method="get">
+    <div class="plus-wrap">
+      <button class="ib" type="button" id="plus" aria-label="Files and links" aria-expanded="false" aria-controls="plusmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="plusmenu" id="plusmenu" hidden>
+        <a href="{{ cv }}" target="_blank" rel="noopener">{{ i_down }}cv.pdf</a>
+        <a href="https://github.com/SEORY0" target="_blank" rel="noopener">{{ i_code }}GitHub</a>
+        <a href="mailto:{{ site.author.email }}">{{ i_mail }}Mail</a>
+      </div>
+    </div>
+    <label class="sr" for="ask">Ask about seory0</label>
+    <textarea id="ask" name="q" rows="1" placeholder="Ask about seory0"></textarea>
+    <button class="send" type="submit" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </form>
+  {%- else %}
+  <form class="composer" id="composer" role="search" autocomplete="off"{% if bar == 'site' %} action="{{ '/search/' | relative_url }}" method="get"{% endif %}>
+    <span class="find-i" aria-hidden="true">{{ i_find }}</span>
+    <label class="sr" for="find">{{ hint }}</label>
+    <input id="find" name="q" type="search" placeholder="{{ hint }}" enterkeyhint="search" spellcheck="false">
+    <span id="find-n" aria-live="polite" hidden></span>
+    <button class="ib clear" type="button" id="find-clear" aria-label="Clear search" hidden>{{ i_x }}</button>
+  </form>
+  {%- endif %}
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="{{ '/' | relative_url }}"{{ c_home }}>{{ i_home }}Home</a>
+    <a class="tab" href="{{ '/achievements/' | relative_url }}"{{ c_ach }}>{{ i_cup }}Results</a>
+    <a class="tab" href="{{ '/writing/' | relative_url }}"{{ c_wri }}>{{ i_doc }}Writings</a>
+    <a class="tab" href="{{ '/more/' | relative_url }}"{{ c_more }}>{{ i_more }}More</a>
+  </nav>
+</div>
+
+<script id="data" type="application/json">{
+  "achievements": {{ site.data.achievements | jsonify }},
+  "posts": [{% for p in site.posts %}{"title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "date": {{ p.date | date: "%Y-%m-%d" | jsonify }}, "summary": {{ p.summary | default: p.description | jsonify }}, "tags": {{ p.tags | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "mail": {{ site.author.email | jsonify }},
+  "cv": {"url": {{ cv | jsonify }}, "date": {{ site.cv.date | jsonify }}, "size": {{ site.cv.size | jsonify }}},
+  "search": {{ '/search.json' | relative_url | jsonify }}
+}</script>
+{% include scripts.html %}
+</body>
+</html>
