@@ -4,7 +4,8 @@
 
 * { box-sizing: border-box; }
 
-html { scrollbar-width: thin; scrollbar-color: var(--mute) var(--bg); }
+/* Anchor jumps land below the sticky nav (44px) with 16px to spare. */
+html { scrollbar-width: thin; scrollbar-color: var(--mute) var(--bg); scroll-padding-top: 60px; }
 
 body {
   margin: 0;
@@ -50,9 +51,10 @@ a:hover { background: var(--fg); color: var(--bg); text-decoration: none; }
 }
 
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-::selection { background: var(--fg); color: var(--bg); }
 
-hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+/* A thematic break is space, not a rule. overflow: visible undoes the UA's
+   hidden, so the empty hr's margins collapse into the heading after it. */
+hr { border: 0; margin: 32px 0; overflow: visible; }
 
 /* The one column every page shares. */
 .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px; }
@@ -79,5 +81,5 @@ a.box { color: var(--fg); text-decoration: none; }
 a.box:hover { background: var(--fg); color: var(--bg); }
 
 /* Page heading for list pages (writing, tags, search). */
-.page-h { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 32px 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.page-h { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 32px 0 6px; }
 .page-h small { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); margin-left: 10px; }

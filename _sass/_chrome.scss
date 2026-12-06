@@ -1,40 +1,66 @@
 /* ========================================================================== */
-/* Chrome — one rule above the page (the top line) and one below (the foot).  */
-/* Static, not sticky. No background, no blur.                                 */
+/* Chrome: the SEORY0 wordmark at the top of every page, the nav under it,    */
+/* and the foot. The nav is sticky: once the wordmark scrolls away it stays   */
+/* at the top of the screen, on the page colour. No rules, no blur.            */
 /* ========================================================================== */
 
+.masthead {
+  padding-top: 28px;
+  text-align: center;
+}
+.masthead-link { display: inline-block; color: var(--fg); text-decoration: none; }
+.masthead-link:hover { background: none; color: var(--fg); }
+
+.banner {
+  /* Server Mono, the web font every visitor loads, has █ and the double box
+     lines at the full advance; system monos do not everywhere (Android's
+     falls back glyph by glyph to proportional ones and the rows come apart),
+     so they are only a last resort. line-height 1 keeps █ rows touching. */
+  font-family: "Berkeley Mono", "TX-02", "Server Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+  display: block;
+  line-height: 1;
+  white-space: pre;
+  /* 51 cols × 0.625em (Server Mono's advance) at 9px: 287px wide, 54px
+     tall, small enough for every page and for the narrowest phone. */
+  font-size: 9px;
+  user-select: none;
+}
+
 .topline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  height: 52px;
-  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
   font-size: 13px;
   white-space: nowrap;
 
-  .name { font-weight: 700; color: var(--fg); text-decoration: none; }
-  nav { display: flex; gap: 14px; align-items: center; }
+  nav { display: flex; justify-content: center; align-items: center; gap: 18px; height: 44px; }
   nav a, nav button { color: var(--fg); text-decoration: none; }
-  nav a:hover, nav button:hover, .name:hover { background: var(--fg); color: var(--bg); }
+  nav a:hover, nav button:hover { background: var(--fg); color: var(--bg); }
   nav a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
 
   @media (max-width: $bp-mobile) {
     font-size: 12px;
-    nav { gap: 10px; }
+    nav { gap: 12px; }
   }
-  /* Five links need about 349px at 12px: phones narrower than 400px
-     (375px leaves 335px) step down to 11px. */
-  @media (max-width: 400px) {
+  /* Six links: about 400px at 12px, so under 440px they step down to 11px
+     and the nav may use the full width (it is centred, so the side padding
+     only matters once it would overflow). 375px phones fit with gaps of
+     7px; under 375px the github and mail links drop their ↗; under 340px
+     the nav steps down to 10px. */
+  @media (max-width: 440px) {
     font-size: 11px;
-    gap: 10px;
+    nav { gap: 9px; padding: 0; }
+  }
+  @media (max-width: 400px) {
     nav { gap: 7px; }
   }
-  /* With study there are five links: below 340px they fit only without
-     the ↗ marks, which the github and mail links drop there. */
-  @media (max-width: 340px) {
-    nav { gap: 5px; }
+  @media (max-width: 374px) {
     a[target="_blank"]::after, a[href^="mailto:"]::after { display: none; }
+  }
+  @media (max-width: 340px) {
+    font-size: 10px;
+    nav { gap: 6px; }
   }
 }
 
@@ -47,9 +73,7 @@
 .foot {
   font-size: 13px;
   color: var(--mute);
-
   .wrap { padding-top: 14px; padding-bottom: 32px; }
-
   .mark {
     /* 70 cols × 0.625em (Server Mono's advance) = 43.75em must fit the
        column: (100vw − 40px padding − up to 20px of scrollbar, which 100vw
@@ -65,6 +89,5 @@
     overflow: hidden;
     user-select: none;
   }
-
   p { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 }

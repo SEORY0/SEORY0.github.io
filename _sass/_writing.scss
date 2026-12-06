@@ -4,15 +4,38 @@
 /* ========================================================================== */
 
 .posts {
-  /* The page heading already draws the first rule. */
   margin-top: 0;
-  border-top: 0;
   .row { grid-template-columns: 120px 1fr; }
   h2 { font-size: 19px; font-weight: 700; line-height: 1.3; }
   h2 a { color: var(--fg); text-decoration: none; }
   h2 a:hover { background: var(--fg); color: var(--bg); }
   p { margin-top: 8px; color: var(--mute); max-width: 68ch; }
   @media (max-width: $bp-mobile) { .row { grid-template-columns: 1fr; } }
+}
+
+/* Achievements: one list per year, newest first. Each row is the date chip,
+   the result (a placing, or what kind of thing it was) and the entry, so
+   the three line up down the page like the writing index. Below 560px the
+   chip and the result share a line and the entry goes under them. */
+.feats-h {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+  margin: 36px 0 2px;
+}
+.feats-year:first-of-type .feats-h { margin-top: 20px; }
+.feats {
+  margin-top: 0;
+  .row {
+    grid-template-columns: 120px 10ch 1fr;
+    padding: 10px 0;
+  }
+  .feats-res { font-weight: 700; white-space: nowrap; }
+  h3 { font-size: 15px; font-weight: 400; line-height: 1.5; }
+  h3 a { color: var(--fg); }
+  p { margin-top: 2px; color: var(--mute); font-size: 13px; max-width: 68ch; }
+  @media (max-width: $bp-mobile) {
+    .row { grid-template-columns: auto 1fr; gap: 4px 12px; }
+    .feats-body { grid-column: 1 / -1; }
+  }
 }
 
 .by {
@@ -28,8 +51,6 @@
 /* ---- article ---- */
 .post-head {
   margin-top: 36px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
 }
 .post-title {
   font-family: var(--sans);
@@ -43,7 +64,6 @@
 
 .post-toc {
   margin: 20px 0 8px;
-  border-bottom: 1px solid var(--line);
   font-size: 14px;
 
   summary { padding: 6px 0 10px; font-weight: 700; cursor: pointer; }
@@ -61,10 +81,9 @@
   margin-top: 28px;
 
   p { margin: 0 0 1.2em; }
-  h2 { font-size: 23px; font-weight: 700; margin: 2.2em 0 0.7em; padding-bottom: 0.3em; border-bottom: 1px solid var(--line); letter-spacing: -0.01em; }
+  h2 { font-size: 23px; font-weight: 700; margin: 2.2em 0 0.7em; letter-spacing: -0.01em; }
   h3 { font-size: 19px; font-weight: 700; margin: 1.8em 0 0.5em; }
   h4 { font-size: 17px; font-weight: 700; margin: 1.4em 0 0.4em; }
-  h2[id], h3[id] { scroll-margin-top: 16px; }
 
   ul, ol { margin: 0 0 1.2em 1.4em; }
   ul { list-style: disc; }

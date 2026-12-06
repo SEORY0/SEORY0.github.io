@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Copy the ASCII drawings into the home page's <pre> elements.
 
-Two drawings (the cat on the CRT and Lucy), each in a light- and a
-dark-theme version: assets/avatars/crt-cat-photo-light.txt goes into
-<pre class="art-cat-light">, and so on.
+The cat on the CRT, in a light- and a dark-theme version:
+assets/avatars/crt-cat-photo-light.txt goes into <pre class="art-cat-light">
+and the dark one into <pre class="art-cat-dark">.
 """
 
 from __future__ import annotations
@@ -18,8 +18,6 @@ HOME = ROOT / "_layouts/home.html"
 ARTS = {
     "art-cat-light": ROOT / "assets/avatars/crt-cat-photo-light.txt",
     "art-cat-dark": ROOT / "assets/avatars/crt-cat-photo-dark.txt",
-    "art-lucy-light": ROOT / "assets/avatars/lucy-light.txt",
-    "art-lucy-dark": ROOT / "assets/avatars/lucy-dark.txt",
 }
 
 

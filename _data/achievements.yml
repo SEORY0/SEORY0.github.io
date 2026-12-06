@@ -1,0 +1,159 @@
+# Achievements, shown on /achievements/ one list per year, in this file's
+# order: keep it newest first (the page does not sort).
+# Fields:
+#   date:    "YYYY-MM-DD", "YYYY-MM" or "YYYY", quoted, as precise as the
+#            record allows (no guessed days). A CTF: the day it started, in
+#            KST; with finals, the first day of the finals. A CVE: the day
+#            the project published its GitHub security advisory.
+#   result:  a placing (3rd, Finalist) or the kind of thing (Award, Paper,
+#            Talk, CVE). At most 10 characters, it sits in its own column.
+#   title:   what it was: the event, award, paper, talk or advisory.
+#   detail:  optional muted line: team, division, venue, co-authors.
+#   url:     optional link on the title (the advisory for a CVE).
+# Sources for every CTF and CVE date (CTFtime, official sites, advisories)
+# were checked on 2026-12-07; the rest come from the CV (month only).
+
+# ---- 2026 ----
+
+- date: "2026-11"
+  result: Award
+  title: Minister of Science and ICT Award
+  detail: CVD/VDP Pilot Program (vulnerability reporting, remediation and disclosure), KISA
+
+- date: "2026-11"
+  result: Award
+  title: COSS Council President's Award
+  detail: 2026 AUTOHACK Automotive Cybersecurity Competition
+
+- date: "2026-11"
+  result: Award
+  title: Excellence Award
+  detail: Soongsil University Patent Competition
+
+- date: "2026-11-21"
+  result: 3rd
+  title: GlacierCTF 2026
+  detail: Do Agents Dream of Electric Sheep? · 1st in the AI Chatbot + AI Agent division
+
+- date: "2026-11-21"
+  result: 4th
+  title: Crate CTF 2026
+  detail: Do Agents Dream of Electric Sheep? · 1st in the university division
+
+- date: "2026-11-18"
+  result: 4th
+  title: AUTOHACK 2026
+  detail: Finals · PhysicalLab
+
+- date: "2026-10-23"
+  result: 4th
+  title: HITCON CTF 2026
+  detail: Korea Hacking Club Alliance
+
+- date: "2026-09-17"
+  result: 6th
+  title: Cyber Conflict Exercise 2026
+  detail: Finals · 클로드짱의성능은망가져있다
+
+- date: "2026-09-11"
+  result: Finalist
+  title: Hacksium Busan 2026
+  detail: Finals · 나는야임영웅
+
+- date: "2026-09-11"
+  result: CVE
+  title: CVE-2026-100557
+  detail: OpenClaw · GitHub Security Advisory
+  url: https://github.com/openclaw/openclaw/security/advisories/GHSA-7cp7-87pj-p32v
+
+- date: "2026-08"
+  result: Talk
+  title: "AI for Security for AI: Hacking AI Agents with AI Agents"
+  detail: Hacking Camp 33rd, POC Security · with Taeyoung Jeong
+
+- date: "2026-08"
+  result: "91.0%"
+  title: mneme on CyberGym Level 1
+  detail: pass@1, 1,372 of 1,507 tasks · multi-agent vulnerability research system, Mythos+ TF lead
+
+- date: "2026-08"
+  result: 38 bugs
+  title: CrayFisher, an agentic bug hunter for AI-agent code
+  detail: 38 valid vulnerabilities in OpenClaw, n8n and qbee-agent · ASC, team lead
+
+- date: "2026-07-09"
+  result: Finalist
+  title: Hacktheon International University Student Cyber Security Competition 2026
+  detail: Finals · 나는야임영웅
+
+- date: "2026-06-30"
+  result: CVE
+  title: CVE-2026-62203
+  detail: OpenClaw · GitHub Security Advisory
+  url: https://github.com/openclaw/openclaw/security/advisories/GHSA-wxh3-g47h-q3mc
+
+- date: "2026-06-07"
+  result: 2nd
+  title: HyperSonic CTF
+  detail: ASC
+
+- date: "2026-05"
+  result: Best Paper
+  title: Analysis of Vulnerability Attack Pathways in AI/ML Frameworks Based on Public CVEs and a Lightweight LLM Prompting-Based Bug Hunting Methodology
+  detail: KIISC Summer Conference 2026, National Security Research Institute Director's Award · with Sohee Park, Domin Ok and Daeseon Choi
+
+- date: "2026-04-03"
+  result: CVE
+  title: CVE-2026-34755
+  detail: vLLM · reported via huntr
+  url: https://github.com/vllm-project/vllm/security/advisories/GHSA-pq5c-rjhq-qp7p
+
+- date: "2026-03-28"
+  result: 25th
+  title: Codegate CTF 2026 Preliminary
+  detail: 밥친구
+
+- date: "2026-03-24"
+  result: CVE
+  title: CVE-2026-35626
+  detail: OpenClaw · GitHub Security Advisory
+  url: https://github.com/openclaw/openclaw/security/advisories/GHSA-rm59-992w-x2mv
+
+- date: "2026-02-20"
+  result: 4th
+  title: BITSCTF 2026
+  detail: Fermion
+
+# ---- 2025 ----
+
+- date: "2025-12-20"
+  result: 12th
+  title: 0CTF 2025
+  detail: Fermion
+
+- date: "2025-12-06"
+  result: 8th
+  title: CyKor CTF 2025
+  detail: Fermion
+
+- date: "2025-11-29"
+  result: 20th
+  title: LakeCTF Quals '25-'26
+  detail: Fermion
+
+- date: "2025-11-22"
+  result: 5th
+  title: HSpace Club League 2025
+  detail: Finals · ASC
+
+- date: "2025-09"
+  result: Completed
+  title: KITRI WhiteHat School, 3rd cohort
+  detail: Vulnerability analysis track · CVE-2024-35250 Windows kernel 1-day exploit to a SYSTEM shell
+
+# ---- 2024 ----
+
+- date: "2024-08"
+  result: Completed
+  title: Hacking Camp 29th
+  detail: POC Security

@@ -1,30 +1,11 @@
 /* ========================================================================== */
-/* Home — the figlet wordmark, one line of name, a sheet of two rows.          */
+/* Home: one line of name under the chrome, a sheet of two rows.              */
 /* ========================================================================== */
 
 .page-home main.wrap { padding-bottom: 32px; }
 
-.banner {
-  /* Server Mono, the web font every visitor loads, has █ and the double box
-     lines at the full advance; system monos do not everywhere (Android's
-     falls back glyph by glyph to proportional ones and the rows come apart),
-     so they are only a last resort. line-height 1 keeps █ rows touching. */
-  font-family: "Berkeley Mono", "TX-02", "Server Mono", "Cascadia Mono", Consolas, Menlo, monospace;
-  display: block;
-  text-align: center;
-  line-height: 1;
-  white-space: pre;
-  /* 51 cols × 0.625em (Server Mono's advance) = 31.875em must fit the
-     column: (100vw − 40px padding − up to 20px of scrollbar) / 32, at most
-     22px for the 720px column. clamp() rather than min(): GitHub Pages
-     compiles with Ruby Sass, whose own min() rejects a calc() argument,
-     while clamp() passes through. */
-  font-size: clamp(6px, calc((100vw - 60px) / 32), 22px);
-  margin: 48px 0 12px;
-  user-select: none;
-}
-
 .tagline {
+  margin-top: 40px;
   text-align: center;
   font-size: 17px;
   font-weight: 400;
@@ -33,19 +14,17 @@
   @media (max-width: $bp-mobile) { font-size: 15px; }
 }
 
-/* The sheet: rows of label | value, separated by the one rule. The writing
+/* The sheet: rows of label | value, set apart by space alone. The writing
    index uses the same class (date | entry) with a wider 120px column for its
    date chips; the home's short labels take 72px. */
 .sheet {
   margin-top: 44px;
-  border-top: 1px solid var(--line);
 
   .row {
     display: grid;
     grid-template-columns: 72px 1fr;
     gap: 0 20px;
     padding: 14px 0;
-    border-bottom: 1px solid var(--line);
   }
   dt { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 2px; }
   dd { max-width: 62ch; }
@@ -53,9 +32,8 @@
   .meta { color: var(--mute); font-size: 13px; }
 
   /* The CV row: teams, education and work on the left, the file link under
-     them, and on the right the cat on the CRT or Lucy in tonal ASCII.
-     The date, size and hash are hard-coded: recompute the hash (sha256sum
-     assets/pdfs/CV_rsj.pdf) whenever the PDF changes. */
+     them, and on the right the cat on the CRT in tonal ASCII.
+     The date and size are hard-coded: update both when the PDF changes. */
   .cv-row {
     max-width: none;
     display: grid;
@@ -74,23 +52,12 @@
     .sub { display: block; margin-bottom: 4px; color: var(--mute); font-size: 12px; }
   }
   .cv-file { margin-top: 12px; }
-  /* The full SHA-256, broken into two even halves of 32 hex digits that
-     line up under each other. */
-  .cv-brief .cv-hash { margin: 2px 0 0; }
-  .cv-hash .hash {
-    display: inline-block;
-    max-width: 32ch;
-    word-break: break-all;
-    vertical-align: top;
-  }
-  /* The art: the cat on the CRT or Lucy, whichever the inline script picked
-     (data-art), each drawn twice, for dark glyphs on paper and for light
-     glyphs on black; the theme picks between those. */
+  /* The art: the cat on the CRT, drawn twice, for dark glyphs on paper and
+     for light glyphs on black; the theme picks between those. */
   .home-art {
     user-select: none;
     color: var(--fg);
     pre {
-      display: none;
       margin: 0;
       font-family: "Server Mono", Consolas, monospace;
       font-size: 8px;
@@ -101,13 +68,10 @@
          font size cannot blow the drawing up. */
       zoom: 0.6;
     }
-    &[data-art="cat"] .art-cat-light,
-    &[data-art="lucy"] .art-lucy-light { display: block; }
+    .art-cat-dark { display: none; }
     .theme-dark & {
-      &[data-art="cat"] .art-cat-light,
-      &[data-art="lucy"] .art-lucy-light { display: none; }
-      &[data-art="cat"] .art-cat-dark,
-      &[data-art="lucy"] .art-lucy-dark { display: block; }
+      .art-cat-light { display: none; }
+      .art-cat-dark { display: block; }
     }
   }
 

@@ -1,0 +1,30 @@
+---
+layout: writing
+title: "Achievements"
+page_title: "Achievements"
+description: "CTF results, awards, a paper, a talk and vulnerability disclosures by SEORY0, by date."
+permalink: /achievements/
+---
+{%- comment -%}
+  Everything comes from _data/achievements.yml, one list per year, in the
+  file's order (newest first; a sort would shuffle entries of one month).
+  A date is as precise as the record: YYYY-MM-DD, YYYY-MM or YYYY.
+{%- endcomment -%}
+{%- assign years = site.data.achievements | group_by_exp: "a", "a.date | slice: 0, 4" -%}
+{%- for y in years %}
+<section class="feats-year" aria-labelledby="y{{ y.name }}">
+  <h2 class="feats-h" id="y{{ y.name }}">{{ y.name }}</h2>
+  <ol class="sheet feats">
+  {%- for a in y.items %}
+    <li class="row">
+      <span class="feats-date"><span class="box">{{ a.date }}</span></span>
+      <span class="feats-res">{{ a.result }}</span>
+      <div class="feats-body">
+        <h3>{% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</h3>
+        {%- if a.detail %}<p>{{ a.detail }}</p>{% endif %}
+      </div>
+    </li>
+  {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
