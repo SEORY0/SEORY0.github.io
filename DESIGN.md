@@ -77,7 +77,12 @@ links; the script only adds to them.
 
 ## 6. Motion & interaction
 The sidebar slides and fades in (0.26s), the sheet rises, answers rise 6px.
-All of it is off under `prefers-reduced-motion`. Hover is a grey fill, or a
+Answers on Home stream like a model's reply: a pulsing dot for 0.42s, then
+the text types out letter by letter behind the dot (at least 90 characters
+a second, and never longer than about 2.8s); the cat, the file card and the
+pills arrive whole. A new question finishes the one still typing, and
+screen readers hear the whole answer once it is done. All of it is off
+under `prefers-reduced-motion`. Hover is a grey fill, or a
 full inversion on pills and tiles. Focus is a 2px outline in `--fg`.
 
 ## 7. Depth & surface

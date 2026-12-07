@@ -147,6 +147,14 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .file small{display:block;color:var(--mute);font-size:14px}
 .pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:var(--surface);font-size:15px;margin:12px 8px 0 0;text-decoration:none!important}
 .pill:hover{background:var(--fg);color:var(--bg)}
+/* a streaming answer: parts wait until the text reaches them; the dot
+   pulses at the end of the text while it types */
+.tw-wait{display:none!important}
+.tw-in{animation:tw-in .32s ease both}
+@keyframes tw-in{from{opacity:0;transform:translateY(3px)}}
+.caret{display:inline-block;width:.6em;height:.6em;margin-left:.22em;border-radius:50%;background:var(--fg);vertical-align:-.02em;animation:caret 1s ease-in-out infinite}
+.msg.bot>.caret:first-child{margin-left:0}
+@keyframes caret{50%{opacity:.3;transform:scale(.78)}}
 
 /* ---- lists: achievements, writings, tags, search ---- */
 .large{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em;padding-top:12px;word-break:keep-all}

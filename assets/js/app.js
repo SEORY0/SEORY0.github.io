@@ -176,16 +176,82 @@ if (BAR === 'chat') (function(){
     if (hitA.length || hitP.length) return '<p>From this site:</p>' + (hitA.length ? miniRows(hitA.slice(0, 6)) : '') + (hitP.length ? postRows(hitP.slice(0, 4)) : '');
     return '<p>I only know what is on this site. Try one of these:</p>' + ['Who is seory0?', 'Recent achievements', 'CVEs', 'Latest write-up', 'Contact'].map(function(s){ return '<button class="pill" type="button" data-ask="' + s + '">' + s + '</button>'; }).join('');
   }
-  function scrollDown(){ window.scrollTo({ top: root.scrollHeight, behavior: reduce ? 'auto' : 'smooth' }); }
+  /* the answer streams in like a model's reply: a pulsing dot while it
+     "thinks", then the text types out letter by letter behind the dot.
+     Links, lists and rows keep their shape and appear as the text reaches
+     them; the cat, the file card and the pills arrive whole. A new question
+     finishes the one still typing. Screen readers get the whole answer once
+     it is done (#say); with reduced motion it appears at once. */
+  var say = $('#say'), typing = null, stick = true;
+  var WHOLE = '.pill, .file, .cat, svg, img';
+  function nearBottom(){ return innerHeight + window.scrollY >= root.scrollHeight - 80; }
+  window.addEventListener('scroll', function(){ if (typing) stick = nearBottom(); }, { passive: true });
+  function follow(){ if (stick) window.scrollTo(0, root.scrollHeight); }
+  function stream(msg){
+    var steps = [], total = 0, caret = document.createElement('span');
+    caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+    (function walk(node){
+      for (var c = node.firstChild; c; c = c.nextSibling){
+        if (c.nodeType === 3){ if (c.nodeValue){ steps.push({ n: c, s: c.nodeValue }); total += c.nodeValue.length; c.nodeValue = ''; } }
+        else if (c.nodeType === 1){
+          var whole = c.matches(WHOLE);
+          steps.push({ e: c, w: whole }); c.classList.add('tw-wait');
+          if (whole) total += 14; else walk(c);
+        }
+      }
+    })(msg);
+    msg.appendChild(caret);
+    var cps = Math.max(90, total / 2.8), i = 0, pos = 0, typed = 0, t0 = 0, raf = 0, wait = 0, over = false;
+    function reveal(st){ st.e.classList.remove('tw-wait'); if (st.w) st.e.classList.add('tw-in'); }
+    function finish(){
+      if (over) return; over = true;
+      cancelAnimationFrame(raf); clearTimeout(wait);
+      steps.forEach(function(st){ if (st.e) st.e.classList.remove('tw-wait'); else st.n.nodeValue = st.s; });
+      if (caret.parentNode) caret.parentNode.removeChild(caret);
+      msg.removeAttribute('aria-busy'); typing = null;
+      var art = $$('[aria-hidden="true"]', msg);
+      art.forEach(function(x){ x.hidden = true; });
+      say.textContent = ''; say.textContent = msg.innerText;
+      art.forEach(function(x){ x.hidden = false; });
+      follow();
+    }
+    function frame(t){
+      if (!t0) t0 = t;
+      var want = (t - t0) / 1000 * cps;
+      while (i < steps.length){
+        var st = steps[i];
+        if (st.e){
+          if (st.w){ if (want - typed < 14) break; typed += 14; }
+          reveal(st); i++; continue;
+        }
+        var take = Math.min(Math.floor(want - typed), st.s.length - pos);
+        if (take <= 0) break;
+        pos += take; typed += take;
+        st.n.nodeValue = st.s.slice(0, pos);
+        st.n.parentNode.insertBefore(caret, st.n.nextSibling);
+        if (pos < st.s.length) break;
+        i++; pos = 0;
+      }
+      follow();
+      if (i < steps.length) raf = requestAnimationFrame(frame); else finish();
+    }
+    msg.setAttribute('aria-busy', 'true');
+    if (reduce) finish(); else wait = setTimeout(function(){ raf = requestAnimationFrame(frame); }, 420);
+    return { finish: finish };
+  }
   ask = function(q){
     q = String(q || '').trim(); if (!q) return;
     closeSide();
+    if (typing) typing.finish();
     empty.hidden = true; thread.hidden = false; topNew.hidden = false;
     thread.insertAdjacentHTML('beforeend', '<div class="msg you">' + esc(q) + '</div>');
-    var go = function(){ thread.insertAdjacentHTML('beforeend', '<div class="msg bot">' + answer(q) + '</div>'); scrollDown(); };
-    scrollDown(); if (reduce) go(); else setTimeout(go, 280);
+    var bot = document.createElement('div');
+    bot.className = 'msg bot'; bot.innerHTML = answer(q);
+    thread.appendChild(bot);
+    stick = true; typing = stream(bot); follow();
   };
   topNew.addEventListener('click', function(){
+    if (typing) typing.finish();
     thread.innerHTML = ''; thread.hidden = true; empty.hidden = false; topNew.hidden = true; window.scrollTo(0, 0); ta.focus();
   });
 
