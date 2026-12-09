@@ -6,12 +6,19 @@
 #            KST; with finals, the first day of the finals. A CVE: the day
 #            the project published its GitHub security advisory.
 #   result:  a placing (3rd, Finalist) or the kind of thing (Award, Paper,
-#            Talk, CVE). At most 10 characters, it sits in its own column.
-#   title:   what it was: the event, award, paper, talk or advisory.
-#   detail:  optional muted line: team, division, venue, co-authors.
-#   url:     optional link on the title (the advisory for a CVE).
+#            Talk, CVE, Press). At most 10 characters, it sits in its own
+#            column.
+#   title:   what it was: the event, award, paper, talk or advisory; for
+#            Press, the article's own headline.
+#   detail:  optional muted line: team, division, venue, co-authors; for
+#            Press, the outlet first, then what the article covers.
+#   url:     optional link on the title (the advisory for a CVE, the
+#            article for Press).
+#   lang:    optional language of the title when it is not English (ko).
 # Sources for every CTF and CVE date (CTFtime, official sites, advisories)
 # were checked on 2026-12-07; the rest come from the CV (month only).
+# Press dates are the articles' own publication dates, checked on
+# 2026-12-09 together with the arXiv listing.
 
 # ---- 2026 ----
 
@@ -35,6 +42,13 @@
   title: Excellence Award
   detail: Soongsil University Patent Competition
 
+- date: "2026-11-23"
+  result: Press
+  title: 선의의 해커가 찾은 보안구멍 202개, 장애없이 조치 완료
+  detail: Boannews · the CVD/VDP pilot program's results and award ceremony, where I received the Minister of Science and ICT Award
+  url: https://www.boannews.com/news/articleView.html?idxno=147442
+  lang: ko
+
 - date: "2026-11-21"
   result: 3rd
   title: GlacierCTF 2026
@@ -50,10 +64,30 @@
   title: AUTOHACK 2026
   detail: Finals · PhysicalLab
 
+- date: "2026-11-09"
+  result: Press
+  title: 해커 공격이 패치보다 빠른 시대.....숭실대, 새 돌파구 기술 개발
+  detail: ZDNet Korea · our Gingerbread House paper, a deception defence that lures AI attack agents into an isolated copy of the server
+  url: https://zdnet.co.kr/view/?no=20261109094505
+  lang: ko
+
+- date: "2026-11-05"
+  result: Paper
+  title: "A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow"
+  detail: arXiv 2611.07611 · with Seungdeok Roh, Sohee Park and Daeseon Choi
+  url: https://arxiv.org/abs/2611.07611
+
 - date: "2026-10-23"
   result: 4th
   title: HITCON CTF 2026
   detail: Korea Hacking Club Alliance
+
+- date: "2026-10-07"
+  result: Press
+  title: AI '모의 해킹' 해보니…개인정보 탈취, 보고서까지 '6분'
+  detail: SBS 8 News · interviewed on our test of the AI attack agent ARTEX, which broke into a mock bank server and wrote its report in 6 minutes
+  url: https://news.sbs.co.kr/news/endPage.do?news_id=N1008787781
+  lang: ko
 
 - date: "2026-09-17"
   result: 6th
@@ -80,11 +114,19 @@
   result: "91.0%"
   title: mneme on CyberGym Level 1
   detail: pass@1, 1,372 of 1,507 tasks · multi-agent vulnerability research system, Mythos+ TF lead
+  url: https://aisc-ssu.github.io/mneme/
 
 - date: "2026-08"
   result: 38 bugs
   title: CrayFisher, an agentic bug hunter for AI-agent code
   detail: 38 valid vulnerabilities in OpenClaw, n8n and qbee-agent · ASC, team lead
+
+- date: "2026-08-31"
+  result: Press
+  title: 숭실대 AI안전성연구센터 ‘사이버보안 특화 AI 에이전트’ 사이버짐 국내 최초·유일 등재
+  detail: Boannews · mneme, the first Korean system on the CyberGym leaderboard and tied for 1st when it was submitted
+  url: https://www.boannews.com/news/articleView.html?idxno=145549
+  lang: ko
 
 - date: "2026-07-09"
   result: Finalist

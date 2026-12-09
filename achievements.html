@@ -1,7 +1,7 @@
 ---
 layout: app
 title: "Achievements"
-description: "CTF results, awards, a paper, a talk and vulnerability disclosures by SEORY0, by date."
+description: "CTF results, awards, papers, a talk, vulnerability disclosures and press coverage of SEORY0, by date."
 permalink: /achievements/
 nav: achievements
 bar: filter
@@ -15,14 +15,13 @@ hint: Search achievements
   sorts each result into a chip and decides which results are set bold.
 {%- endcomment -%}
 {%- assign all = site.data.achievements -%}
-{%- assign first = all | last -%}
 <h1 class="large">Achievements</h1>
-<p class="sub" id="list-sub" data-unit="entries" data-all="{{ all.size }} entries since {{ first.date | slice: 0, 4 }}, newest first.">{{ all.size }} entries since {{ first.date | slice: 0, 4 }}, newest first.</p>
 <div class="chips" role="group" aria-label="Filter achievements" id="chips">
   <button type="button" data-k="all" aria-pressed="true">All</button>
   <button type="button" data-k="ctf" aria-pressed="false">CTF</button>
   <button type="button" data-k="award" aria-pressed="false">Awards</button>
   <button type="button" data-k="cve" aria-pressed="false">CVEs</button>
+  <button type="button" data-k="press" aria-pressed="false">Press</button>
   <button type="button" data-k="other" aria-pressed="false">Other</button>
 </div>
 {%- assign years = all | group_by_exp: "a", "a.date | slice: 0, 4" -%}
@@ -33,7 +32,7 @@ hint: Search achievements
   {%- for a in y.items %}
     {%- include ach-kind.html r=a.result -%}
     {%- capture hay %}{{ a.title }} {{ a.detail }} {{ a.result }} {{ a.date }}{% endcapture %}
-    <li data-f="{{ hay | downcase | escape }}" data-k="{{ kind }}"><span><span class="t">{% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</span><span class="s">{{ a.date }}{% if a.detail %} · {{ a.detail }}{% endif %}</span></span><span class="r{% if win %} win{% endif %}">{{ a.result }}</span></li>
+    <li data-f="{{ hay | downcase | escape }}" data-k="{{ kind }}"><span><span class="t"{% if a.lang %} lang="{{ a.lang }}"{% endif %}>{% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</span><span class="s">{{ a.date }}{% if a.detail %} · {{ a.detail }}{% endif %}</span></span><span class="r{% if win %} win{% endif %}">{{ a.result }}</span></li>
   {%- endfor %}
   </ul>
 </section>

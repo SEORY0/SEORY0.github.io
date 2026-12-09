@@ -1,6 +1,6 @@
 {%- comment -%}
   Sorts one achievement by its result, for the filter chips and for bold
-  placings: sets `kind` (ctf | award | cve | other) and `win` (true for a
+  placings: sets `kind` (ctf | award | cve | press | other) and `win` (true for a
   placing, a best paper, a percentage or a bug count). Pass r=a.result.
 {%- endcomment -%}
 {%- assign r = include.r | append: '' -%}
@@ -11,6 +11,7 @@
 {%- elsif '0123456789' contains r0 -%}{%- if r2 == 'st' or r2 == 'nd' or r2 == 'rd' or r2 == 'th' -%}{%- assign place = true -%}{%- endif -%}
 {%- endif -%}
 {%- if r == 'CVE' -%}{%- assign kind = 'cve' -%}
+{%- elsif r == 'Press' -%}{%- assign kind = 'press' -%}
 {%- elsif r contains 'Award' or r contains 'Best Paper' -%}{%- assign kind = 'award' -%}
 {%- elsif place -%}{%- assign kind = 'ctf' -%}
 {%- else -%}{%- assign kind = 'other' -%}

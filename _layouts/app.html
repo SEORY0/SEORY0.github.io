@@ -20,7 +20,7 @@ layout: compress
 {%- assign nav = page.nav | default: layout.nav -%}
 {%- assign bar = page.bar | default: layout.bar | default: 'find' -%}
 {%- assign hint = page.hint | default: layout.hint | default: 'Search this page' -%}
-{%- assign top = page.top | default: layout.top | default: page.title | default: 'seory0' -%}
+{%- assign top = page.top | default: layout.top | default: page.title | default: 'SEORY0' -%}
 {%- assign toc = page.toc | default: layout.toc -%}
 {%- capture i_home %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg>{% endcapture -%}
 {%- capture i_cup %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></svg>{% endcapture -%}
@@ -70,7 +70,7 @@ layout: compress
         <div id="sec-toc" hidden><p class="sec-h">Contents</p><ul class="toc" id="side-toc"></ul></div>
         {%- else %}
         <div id="sec-chats"><p class="sec-h">Chats</p><ul>
-          {%- assign chats = "Who is seory0?|Recent achievements|CVEs so far|Latest write-up|Teams and clubs|How to reach me" | split: "|" -%}
+          {%- assign chats = "Who is SEORY0?|Recent achievements|CVEs so far|In the news|Latest write-up|Teams and clubs|How to reach me" | split: "|" -%}
           {%- for q in chats %}
           <li><a class="li" href="{{ '/' | relative_url }}?q={{ q | url_encode }}" data-ask="{{ q }}">{{ q }}</a></li>
           {%- endfor %}
@@ -106,7 +106,7 @@ layout: compress
 <div class="sheet-scrim" id="sheet-scrim" hidden></div>
 <div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-name" tabindex="-1" hidden>
   <div class="grab"></div>
-  <div class="me"><img src="{{ '/assets/avatars/crt-cat-profile.png' | relative_url }}" alt="" width="44" height="44"><span class="me-t"><b id="settings-name">Seokjun Ryu</b><small>seory0 · security researcher, CTF player</small></span></div>
+  <div class="me"><img src="{{ '/assets/avatars/crt-cat-profile.png' | relative_url }}" alt="" width="44" height="44"><span class="me-t"><b id="settings-name">Seokjun Ryu</b><small>SEORY0 · security researcher, CTF player</small></span></div>
   <p class="sheet-h">Appearance</p>
   <div class="seg" role="radiogroup" aria-label="Appearance">
     <button type="button" role="radio" data-mode="light" aria-checked="false">Light</button>
@@ -134,8 +134,8 @@ layout: compress
         <a href="mailto:{{ site.author.email }}">{{ i_mail }}Mail</a>
       </div>
     </div>
-    <label class="sr" for="ask">Ask about seory0</label>
-    <textarea id="ask" name="q" rows="1" placeholder="Ask about seory0"></textarea>
+    <label class="sr" for="ask">Ask about SEORY0</label>
+    <textarea id="ask" name="q" rows="1" placeholder="Ask about SEORY0"></textarea>
     <button class="send" type="submit" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
   </form>
   {%- else %}

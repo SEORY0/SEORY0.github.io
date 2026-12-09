@@ -43,8 +43,11 @@ post text at 1.75, 16px UI, 14 to 13px secondary lines. Korean text uses
 - Top bar: 56px, sticky, frosted.
 - Dock: fixed to the foot; its height is measured into `--dock-h` so content
   never hides under it.
-- Phones and tablets (under 1024px): the sidebar is a full-screen frosted
-  sheet; the tab bar floats under the bar.
+- Phones and tablets (under 1024px): the sidebar is a full-screen sheet of
+  clear glass (`--glass` tint about 45%, `--glass-fx` blur 32px with extra
+  saturation, a soft `--sheen` from the top left), so the page shows through
+  as colour, never as text;
+  the tab bar floats under the bar.
 - Desktops (1024px and up): the sidebar is a sticky 272px column and the
   tab bar goes.
 
@@ -71,7 +74,9 @@ links; the script only adds to them.
   in the post (Enter / Shift+Enter step); `site` searches every post's full
   text (`search.json`) and the achievements (`/search/`, 404).
 - Pages: `/` (`_layouts/home.html`), `/achievements/` (year groups, chips
-  CTF / Awards / CVEs / Other via `_includes/ach-kind.html`, placings bold),
+  CTF / Awards / CVEs / Press / Other via `_includes/ach-kind.html`,
+  placings bold; `?k=press` opens on a chip; Press rows carry the article's
+  own headline with `lang: ko`),
   `/writing/`, `/more/` (tiles), `/tags/`, `/search/`, posts
   (`_layouts/post.html`), the AI guide (`_layouts/wiki-page.html`), 404.
 - The CV's URL, date and size live once in `_config.yml` under `cv:`.

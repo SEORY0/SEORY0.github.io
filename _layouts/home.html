@@ -2,7 +2,7 @@
 layout: app
 nav: home
 bar: chat
-top: seory0
+top: SEORY0
 ---
 {%- comment -%}
   Home: the cat on the CRT, a greeting and four suggestions, then the
@@ -24,7 +24,7 @@ top: seory0
     {%- if kind == 'ctf' and n < 2 -%}{%- if n == 1 %}, {% endif -%}{{ a.title }} {{ a.result }}{%- assign n = n | plus: 1 -%}{%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-<h1 class="sr">Seokjun Ryu (류석준), seory0: security researcher and CTF player</h1>
+<h1 class="sr">Seokjun Ryu (류석준), SEORY0: security researcher and CTF player</h1>
 <div class="empty" id="empty">
   <div class="cat" id="cat" aria-hidden="true"><pre class="cat-l">                                                           -==.
                                         -              .-+oo&amp;@o
@@ -172,7 +172,7 @@ top: seory0
   <p class="lede">I'm Seokjun Ryu (류석준), security researcher and CTF player. Ask me about my work.</p>
   <div class="hero-bar" id="hero-bar"></div>
   <ul class="suggest" id="suggest">
-    <li><a class="sg" href="{{ '/' | relative_url }}?q=Who+is+seory0%3F" data-ask="Who is seory0?"><span class="sg-i">{{ i_you }}</span><span><b>Who is seory0?</b><small>Research focus, work, education and teams</small></span></a></li>
+    <li><a class="sg" href="{{ '/' | relative_url }}?q=Who+is+SEORY0%3F" data-ask="Who is SEORY0?"><span class="sg-i">{{ i_you }}</span><span><b>Who is SEORY0?</b><small>Research focus, work, education and teams</small></span></a></li>
     <li><a class="sg" href="{{ '/achievements/' | relative_url }}" data-ask="Recent achievements"><span class="sg-i">{{ i_cup }}</span><span><b>Recent achievements</b><small>{{ recent | strip }} and more</small></span></a></li>
     {%- if latest %}
     <li><a class="sg" href="{{ latest.url | relative_url }}" data-ask="Latest write-up"><span class="sg-i">{{ i_doc }}</span><span><b>Latest write-up</b><small>{{ latest.title }}</small></span></a></li>

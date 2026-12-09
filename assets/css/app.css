@@ -14,7 +14,8 @@
   --sans:"Portfolio Sans","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --side-w:272px; --dock-h:140px;
-  --accent:#0b74c9; --on-accent:#ffffff; --glass:rgba(246,246,246,.74);
+  --accent:#0b74c9; --on-accent:#ffffff; --glass:rgba(248,248,248,.44);
+  --sheen:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%); --glass-fx:blur(32px) saturate(200%) brightness(1.04);
   --code-str:#0b74c9; --hit:rgba(11,116,201,.18);
   color-scheme:light;
 }
@@ -22,7 +23,8 @@
   --bg:#1a1a1a; --fg:#e0e0e0; --mute:#a0a0a0; --faint:#6f6f6f;
   --surface:#2b2b2b; --raised:#232323; --line:rgba(255,255,255,.07);
   --bar:rgba(26,26,26,.78); --scrim:rgba(0,0,0,.55); --shadow:0 6px 24px rgba(0,0,0,.35);
-  --glass:rgba(26,26,26,.76); --code-str:#86bdf0; --hit:rgba(134,189,240,.22);
+  --glass:rgba(24,24,24,.52); --code-str:#86bdf0;
+  --sheen:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 46%); --glass-fx:blur(32px) saturate(170%) brightness(.84); --hit:rgba(134,189,240,.22);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -61,7 +63,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    Big primary rows, then Pinned and Chats (Contents in a post), and two
    floating pills at the foot: Email (the one colour) and search + settings. ---- */
 .side{position:fixed;z-index:40;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);
-  background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+  background:var(--sheen),var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);
   opacity:0;visibility:hidden;transform:translateX(-16px);--side-bg:var(--glass)}
 .side.open{opacity:1;visibility:visible;transform:none}
 .side-top{display:flex;align-items:center;height:56px;padding:0 6px;flex:none}
@@ -169,6 +171,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .yr{font-size:13px;font-weight:600;color:var(--mute);padding:26px 0 6px;letter-spacing:.02em;scroll-margin-top:64px}
 .rows li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:9px 0}
 .rows .t{display:block}
+.rows [lang="ko"],.mini [lang="ko"]{word-break:keep-all;overflow-wrap:break-word}
 .rows .s{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:1px}
 .rows .r{white-space:nowrap;color:var(--mute);font-size:15px}
 .rows .r.win{color:var(--fg);font-weight:600}

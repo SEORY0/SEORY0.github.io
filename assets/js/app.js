@@ -24,9 +24,9 @@ var ICON = {
   down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M12 9v7M9 13l3 3 3-3"/></svg>'
 };
 var PLACE = /^(\d+(st|nd|rd|th)|Finalist)$/;
-function kind(a){ var r = String(a.result); if (r === 'CVE') return 'cve'; if (/Award|Best Paper/.test(r)) return 'award'; if (PLACE.test(r)) return 'ctf'; return 'other'; }
+function kind(a){ var r = String(a.result); if (r === 'CVE') return 'cve'; if (r === 'Press') return 'press'; if (/Award|Best Paper/.test(r)) return 'award'; if (PLACE.test(r)) return 'ctf'; return 'other'; }
 function win(a){ return PLACE.test(String(a.result)) || /%|bugs|Best/.test(String(a.result)); }
-function title(a){ return a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a>' : esc(a.title); }
+function title(a){ var l = a.lang ? ' lang="' + esc(a.lang) + '"' : ''; return a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener"' + l + '>' + esc(a.title) + '</a>' : (l ? '<span' + l + '>' + esc(a.title) + '</span>' : esc(a.title)); }
 function terms(q){ return String(q).toLowerCase().split(/\s+/).filter(Boolean); }
 function match(ts, s){ s = String(s).toLowerCase(); return ts.every(function(w){ return s.indexOf(w) > -1; }); }
 function askUrl(q){ return '/?q=' + encodeURIComponent(q); }
@@ -158,7 +158,8 @@ if (BAR === 'chat') (function(){
   var cvDate = new Date(CV.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   var INTENTS = [
     { k: /\b(cv|resume|r[eé]sum[eé])\b|이력서/i, a: function(){ return '<p>Here is the CV, updated on ' + esc(cvDate) + '.</p>' + fileCard; } },
-    { k: /achiev|award|result|\bctf\b|placing|rank|\bwins?\b|수상|성과|대회|등수/i, a: function(){ return '<p>The most recent results:</p>' + miniRows(A.slice(0, 6)) + '<a class="pill" href="/achievements/">See all ' + A.length + '</a>'; } },
+    { k: /\bpress|news|media|interview|\btv\b|기사|뉴스|언론|보도|인터뷰|방송/i, a: function(){ var c = A.filter(function(a){ return kind(a) === 'press'; }); return '<p>My work has been in the news ' + c.length + ' times, on SBS 8 News, ZDNet Korea and Boannews:</p>' + miniRows(c) + '<a class="pill" href="/achievements/?k=press">Press on Achievements</a>'; } },
+    { k: /achiev|award|result|\bctf\b|placing|rank|\bwins?\b|수상|성과|대회|등수/i, a: function(){ return '<p>The most recent results:</p>' + miniRows(A.filter(function(a){ return kind(a) !== 'press'; }).slice(0, 6)) + '<a class="pill" href="/achievements/">See all ' + A.length + '</a>'; } },
     { k: /\bcve|vuln|advisor|bug|취약점/i, a: function(){ var c = A.filter(function(a){ return kind(a) === 'cve'; }); return '<p>' + c.length + ' CVEs so far, through GitHub security advisories and huntr:</p>' + miniRows(c) + '<a class="pill" href="/achievements/">All achievements</a>'; } },
     { k: /writ|post|blog|article|write-?up|글|블로그|롸업/i, a: function(){ return '<p>The latest writing:</p>' + postRows(P.slice(0, 4)) + '<a class="pill" href="/writing/">All writings</a>'; } },
     { k: /work|job|intern|employ|일|경력|인턴|직장/i, a: function(){ return '<p>Right now I am a research intern on the offensive security team at AIM Intelligence.</p><dl class="facts">' + FACTS.work + '</dl>'; } },
@@ -175,7 +176,7 @@ if (BAR === 'chat') (function(){
     var hitA = A.filter(function(a){ var t = (a.title + ' ' + (a.detail || '') + ' ' + a.result).toLowerCase(); return words.some(function(w){ return t.indexOf(w) > -1; }); });
     var hitP = P.filter(function(p){ var t = (p.title + ' ' + (p.summary || '') + ' ' + (p.tags || []).join(' ')).toLowerCase(); return words.some(function(w){ return t.indexOf(w) > -1; }); });
     if (hitA.length || hitP.length) return '<p>From this site:</p>' + (hitA.length ? miniRows(hitA.slice(0, 6)) : '') + (hitP.length ? postRows(hitP.slice(0, 4)) : '');
-    return '<p>I only know what is on this site. Try one of these:</p>' + ['Who is seory0?', 'Recent achievements', 'CVEs', 'Latest write-up', 'Contact'].map(function(s){ return '<button class="pill" type="button" data-ask="' + s + '">' + s + '</button>'; }).join('');
+    return '<p>I only know what is on this site. Try one of these:</p>' + ['Who is SEORY0?', 'Recent achievements', 'CVEs', 'Latest write-up', 'Contact'].map(function(s){ return '<button class="pill" type="button" data-ask="' + s + '">' + s + '</button>'; }).join('');
   }
   /* the answer streams in like a model's reply: a pulsing dot while it
      "thinks", then the text types out letter by letter behind the dot.
@@ -319,13 +320,15 @@ if (BAR === 'filter') (function(){
   }
   onFind = apply;
   var chips = $('#chips');
-  if (chips) chips.addEventListener('click', function(e){
-    var b = e.target.closest('[data-k]'); if (!b) return;
+  function pick(b){
     chip = b.getAttribute('data-k');
     $$('[data-k]', chips).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
     apply();
-  });
-  var q0 = new URLSearchParams(location.search).get('q');
+  }
+  if (chips) chips.addEventListener('click', function(e){ var b = e.target.closest('[data-k]'); if (b) pick(b); });
+  var sp = new URLSearchParams(location.search), q0 = sp.get('q'), k0 = (sp.get('k') || '').replace(/[^a-z]/g, '');
+  var b0 = chips && k0 && chips.querySelector('[data-k="' + k0 + '"]');
+  if (b0) pick(b0);
   if (q0){ find.value = q0; fclear.hidden = false; apply(); }
 })();
 
