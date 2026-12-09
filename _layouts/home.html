@@ -170,6 +170,7 @@ top: seory0
   <p class="greet" id="greet">Hello</p>
   <script>(function(){var h=new Date().getHours();document.getElementById('greet').textContent=h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening';})();</script>
   <p class="lede">I'm Seokjun Ryu (류석준), security researcher and CTF player. Ask me about my work.</p>
+  <div class="hero-bar" id="hero-bar"></div>
   <ul class="suggest" id="suggest">
     <li><a class="sg" href="{{ '/' | relative_url }}?q=Who+is+seory0%3F" data-ask="Who is seory0?"><span class="sg-i">{{ i_you }}</span><span><b>Who is seory0?</b><small>Research focus, work, education and teams</small></span></a></li>
     <li><a class="sg" href="{{ '/achievements/' | relative_url }}" data-ask="Recent achievements"><span class="sg-i">{{ i_cup }}</span><span><b>Recent achievements</b><small>{{ recent | strip }} and more</small></span></a></li>

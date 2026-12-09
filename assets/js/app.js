@@ -137,11 +137,12 @@ if (BAR === 'chat') (function(){
   var thread = $('#thread'), empty = $('#empty'), topNew = $('#top-new');
   var ctf = A.filter(function(a){ return kind(a) === 'ctf'; });
   var catHTML = $('#cat') ? $('#cat').outerHTML.replace(' id="cat"', '') : '';
-  var ABOUT = 'Offensive security researcher and CTF player focused on AI Security, Windows Kernel Exploitation, and Reverse Engineering, with vulnerability discovery across AI/ML frameworks and AI agents and LLM-based multi-agent systems for automated vulnerability research.';
+  var ABOUT = 'Offensive security researcher and CTF player focused on AI Security, Windows Kernel Exploitation, and Reverse Engineering, with vulnerability discovery across AI/ML frameworks and AI agent platforms (vLLM, OpenClaw, Flowise) and LLM-based multi-agent systems for automated vulnerability research.';
+  var MUTE = '<span style="color:var(--mute)">';
   var FACTS = {
-    work: '<dt>Work</dt><dd><a href="https://aisc.ssu.ac.kr/" target="_blank" rel="noopener">AI Safety Center</a>, Soongsil University<br><span style="color:var(--mute)">Research Intern, AI for Security · since 2026</span></dd>',
+    work: '<dt>Work</dt><dd><a href="https://aim-intelligence.com/" target="_blank" rel="noopener">AIM Intelligence</a><br>' + MUTE + 'Research Intern, Offensive Security Team · since Dec 2026</span><br><a href="https://aisc.ssu.ac.kr/" target="_blank" rel="noopener">AI Safety Center</a>, Soongsil University<br>' + MUTE + 'Undergraduate Research Intern, AI for Security · Jan to Dec 2026</span></dd>',
     edu: '<dt>Education</dt><dd>Soongsil University, School of Electronic Engineering · since 2022<br>KITRI WhiteHat School, 3rd cohort · 2025</dd>',
-    teams: '<dt>Teams</dt><dd><a href="https://ssu-asc.com/" target="_blank" rel="noopener">ASC</a>, <a href="https://project-plasma.org/" target="_blank" rel="noopener">Fermion</a>, <a href="https://phylab.space/" target="_blank" rel="noopener">Physical LAB</a></dd>'
+    teams: '<dt>Teams</dt><dd><a href="https://ssu-asc.com/" target="_blank" rel="noopener">ASC</a> ' + MUTE + 'executive member</span><br><a href="https://project-plasma.org/" target="_blank" rel="noopener">Fermion</a> ' + MUTE + 'CTF player</span><br><a href="https://phylab.space/" target="_blank" rel="noopener">Physical Lab</a> ' + MUTE + 'researcher</span></dd>'
   };
   function miniRows(list){
     return '<ul class="mini">' + list.map(function(a){
@@ -160,7 +161,7 @@ if (BAR === 'chat') (function(){
     { k: /achiev|award|result|\bctf\b|placing|rank|\bwins?\b|수상|성과|대회|등수/i, a: function(){ return '<p>The most recent results:</p>' + miniRows(A.slice(0, 6)) + '<a class="pill" href="/achievements/">See all ' + A.length + '</a>'; } },
     { k: /\bcve|vuln|advisor|bug|취약점/i, a: function(){ var c = A.filter(function(a){ return kind(a) === 'cve'; }); return '<p>' + c.length + ' CVEs so far, through GitHub security advisories and huntr:</p>' + miniRows(c) + '<a class="pill" href="/achievements/">All achievements</a>'; } },
     { k: /writ|post|blog|article|write-?up|글|블로그|롸업/i, a: function(){ return '<p>The latest writing:</p>' + postRows(P.slice(0, 4)) + '<a class="pill" href="/writing/">All writings</a>'; } },
-    { k: /work|job|intern|employ|일|경력|인턴|직장/i, a: function(){ return '<p>Right now I work as a research intern.</p><dl class="facts">' + FACTS.work + '</dl>'; } },
+    { k: /work|job|intern|employ|일|경력|인턴|직장/i, a: function(){ return '<p>Right now I am a research intern on the offensive security team at AIM Intelligence.</p><dl class="facts">' + FACTS.work + '</dl>'; } },
     { k: /edu|school|universit|stud(y|ies) at|학교|학력|대학/i, a: function(){ return '<dl class="facts">' + FACTS.edu + '</dl>'; } },
     { k: /team|club|팀|동아리/i, a: function(){ return '<p>I play CTFs with three teams.</p><dl class="facts">' + FACTS.teams + '</dl>'; } },
     { k: /contact|mail|email|reach|연락|메일/i, a: function(){ return '<p>Mail is the best way to reach me.</p><a class="pill" href="mailto:' + esc(D.mail) + '">Write a mail</a><a class="pill" href="https://github.com/SEORY0" target="_blank" rel="noopener">GitHub</a>'; } },
@@ -239,11 +240,28 @@ if (BAR === 'chat') (function(){
     if (reduce) finish(); else wait = setTimeout(function(){ raf = requestAnimationFrame(frame); }, 420);
     return { finish: finish };
   }
+  /* on desktops, before the first question, the bar sits under the greeting
+     as a fresh chat's does; the first question sends it down to the foot
+     (and New chat brings it back up), gliding between the two */
+  var composer = $('#composer'), heroSlot = $('#hero-bar');
+  function place(change){
+    var r0 = composer.getBoundingClientRect(), had = composer.contains(document.activeElement) ? document.activeElement : null;
+    if (change) change();
+    var up = wide.matches && thread.hidden;
+    if (up === (composer.parentNode === heroSlot)) return;
+    if (up) heroSlot.appendChild(composer); else dock.insertBefore(composer, dock.firstChild);
+    root.classList.toggle('hero', up); fitDock();
+    if (had) had.focus({ preventScroll: true });
+    var r1 = composer.getBoundingClientRect();
+    if (change && !reduce && r0.height && composer.animate) composer.animate(
+      [{ transform: 'translateY(' + (r0.top - r1.top) + 'px)' }, { transform: 'none' }],
+      { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
   ask = function(q){
     q = String(q || '').trim(); if (!q) return;
     closeSide();
     if (typing) typing.finish();
-    empty.hidden = true; thread.hidden = false; topNew.hidden = false;
+    place(function(){ empty.hidden = true; thread.hidden = false; topNew.hidden = false; });
     thread.insertAdjacentHTML('beforeend', '<div class="msg you">' + esc(q) + '</div>');
     var bot = document.createElement('div');
     bot.className = 'msg bot'; bot.innerHTML = answer(q);
@@ -252,8 +270,10 @@ if (BAR === 'chat') (function(){
   };
   topNew.addEventListener('click', function(){
     if (typing) typing.finish();
-    thread.innerHTML = ''; thread.hidden = true; empty.hidden = false; topNew.hidden = true; window.scrollTo(0, 0); ta.focus();
+    place(function(){ thread.innerHTML = ''; thread.hidden = true; empty.hidden = false; topNew.hidden = true; window.scrollTo(0, 0); });
+    ta.focus({ preventScroll: true });
   });
+  if (wide.addEventListener) wide.addEventListener('change', function(){ place(); });
 
   var ta = $('#ask'), send = $('#send');
   function grow(){ ta.style.height = '40px'; ta.style.height = Math.min(ta.scrollHeight, 160) + 'px'; send.disabled = !ta.value.trim(); fitDock(); }
@@ -265,6 +285,10 @@ if (BAR === 'chat') (function(){
 
   var q0 = new URLSearchParams(location.search).get('q');
   if (q0){ history.replaceState(null, '', location.pathname + location.hash); ask(q0); }
+  else {
+    place();
+    if (wide.matches && matchMedia('(pointer:fine)').matches) ta.focus({ preventScroll: true });
+  }
 })();
 
 /* ---- the bar outside Home: a search ---- */

@@ -15,9 +15,14 @@
 
 # ---- 2026 ----
 
+- date: "2026-12"
+  result: Award
+  title: Minister of Science and ICT Award (Top Excellence Award, 1st place)
+  detail: KUCIS University Security Club Program 2026, KISIA · club award to ASC; presented the club's final project
+
 - date: "2026-11"
   result: Award
-  title: Minister of Science and ICT Award
+  title: Minister of Science and ICT Award (Encouragement Award)
   detail: CVD/VDP Pilot Program (vulnerability reporting, remediation and disclosure), KISA
 
 - date: "2026-11"

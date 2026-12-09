@@ -63,7 +63,10 @@ links; the script only adds to them.
   Light / Dark / System and links.
 - Bar: on Home a prompt with a + menu (cv.pdf, GitHub, Mail); answers are
   canned, built from this site's data (`_data/achievements.yml`, the posts),
-  and `/?q=...` asks on load. Elsewhere a search: `filter` hides the
+  and `/?q=...` asks on load. On desktops, before the first question, the
+  bar sits under the greeting with the Home block centred in the window;
+  the first question glides it down to the foot and New chat brings it
+  back up. Elsewhere a search: `filter` hides the
   page's `[data-f]` rows and empty `[data-grp]` groups; `find` marks matches
   in the post (Enter / Shift+Enter step); `site` searches every post's full
   text (`search.json`) and the achievements (`/search/`, 404).

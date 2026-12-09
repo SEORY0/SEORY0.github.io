@@ -315,6 +315,12 @@ mark.hit.cur{background:var(--accent);color:var(--on-accent)}
   .tabs{display:none}
   .dock{left:var(--side-w)}
   .tiles{grid-template-columns:repeat(4,1fr)}
+  /* Home before the first question: the bar sits under the greeting, the
+     whole block centred in the window, and the foot is empty */
+  .hero .empty{justify-content:center;padding-bottom:4vh}
+  .hero-bar .composer{max-width:none;margin:22px 0 4px}
+  .hero-bar .plusmenu{bottom:auto;top:calc(100% + 8px);z-index:5}
+  .hero .dock{display:none}
   .sheet{bottom:auto;top:50%;border-radius:24px;transform:translateY(-46%);opacity:0}
   .sheet.up{transform:translateY(-50%);opacity:1}
   .grab{display:none}
